@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>IRAN TOM HUB</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --red:#ff202e;
+  --bg:#090909;
+  --panel:#151515;
+  --text:#f5f5f5;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Vazirmatn,sans-serif;
+}
+
+header {
+  background:#101010;
+  border-bottom:1px solid #292929;
+  padding:18px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+
+.logo {
+  font-size:22px;
+  font-weight:900;
+  color:var(--red);
+  letter-spacing:1px;
+}
+
+.logo span { color:white; }
+
+button {
+  background:var(--red);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:10px 17px;
+  font-family:inherit;
+  font-weight:700;
+  cursor:pointer;
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+nav {
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding:15px 6%;
+  background:#101010;
+}
+
+nav button {
+  background:#202020;
+  color:#bbb;
+  white-space:nowrap;
+}
+
+nav button.active {
+  background:var(--red);
+  color:white;
+}
+
+.hero {
+  margin:25px auto;
+  width:88%;
+  padding:55px 25px;
+  border:1px solid #4b1116;
+  border-radius:18px;
+  background:
+    radial-gradient(ellipse at 80% 20%,#641018 0%,transparent 55%),
+    linear-gradient(130deg,#19090b,#090909 70%);
+}
+
+.hero h1 {
+  font-size:clamp(30px,7vw,55px);
+  margin:0 0 10px;
+  font-weight:900;
+}
+
+.hero h1 span { color:var(--red); }
+.hero p { color:#aaa; }
+
+.section {
+  width:88%;
+  margin:35px auto;
+}
+
+.section-title {
+  border-right:4px solid var(--red);
+  padding-right:12px;
+  margin-bottom:20px;
+}
+
+.search-box {
+  position:relative;
+  margin-bottom:22px;
+}
+
+.search-box input {
+  width:100%;
+  margin:0;
+  padding:15px 45px 15px 15px;
+  border:1px solid #333;
+  border-radius:12px;
+  background:#151515;
+  color:white;
+  font-family:inherit;
+  font-size:15px;
+  outline:none;
+  transition:.2s;
+}
+
+.search-box input:focus {
+  border-color:var(--red);
+  box-shadow:0 0 0 2px #ff202e22;
+}
+
+.search-icon {
+  position:absolute;
+  right:15px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--red);
+  font-size:19px;
+  pointer-events:none;
+}
+
+.search-hint {
+  color:#777;
+  font-size:12px;
+  margin:9px 5px 0;
+}
+
+.posts {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:17px;
+}
+
+.post {
+  background:var(--panel);
+  border:1px solid #292929;
+  border-radius:13px;
+  overflow:hidden;
+  transition:.2s;
+}
+
+.post:hover {
+  border-color:var(--red);
+  transform:translateY(-3px);
+}
+
+.post-image {
+  display:block;
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  background:#090909;
+  cursor:pointer;
+}
+
+.post-body { padding:18px; }
+
+.category {
+  color:var(--red);
+  font-size:12px;
+  font-weight:800;
+}
+
+.post h3 {
+  margin:12px 0;
+  line-height:1.8;
+}
+
+.post p {
+  color:#aaa;
+  line-height:1.9;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.post small { color:#777; }
+
+.view-count {
+  color:#888 !important;
+  font-size:12px;
+  margin:5px 0 12px;
+}
+
+.post-actions {
+  display:flex;
+  gap:8px;
+  margin-top:15px;
+  flex-wrap:wrap;
+}
+
+.post-actions button {
+  font-size:12px;
+  padding:7px 12px;
+}
+
+.secondary { background:#333; }
+.danger { background:#8d1018; }
+
+.empty {
+  color:#777;
+  text-align:center;
+  padding:35px;
+  background:#121212;
+  border-radius:12px;
+  grid-column:1/-1;
+}
+
+.panel {
+  display:none;
+  width:88%;
+  max-width:650px;
+  margin:30px auto;
+  padding:22px;
+  background:#151515;
+  border:1px solid #3b171a;
+  border-radius:15px;
+}
+
+.panel h2 { color:var(--red); }
+
+input, textarea, select {
+  display:block;
+  width:100%;
+  margin:12px 0;
+  padding:13px;
+  border-radius:9px;
+  border:1px solid #333;
+  background:#090909;
+  color:white;
+  font-family:inherit;
+}
+
+textarea {
+  min-height:130px;
+  resize:vertical;
+}
+
+.check {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#bbb;
+  margin:15px 0;
+}
+
+.check input {
+  width:auto;
+  margin:0;
+}
+
+.status {
+  color:#aaa;
+  font-size:13px;
+  margin-top:12px;
+  line-height:1.8;
+}
+
+.verified-badge {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:19px;
+  height:19px;
+  margin-right:7px;
+  border-radius:50%;
+  background:#1689ff;
+  color:white;
+  font-family:Arial,sans-serif;
+  font-size:13px;
+  font-weight:900;
+  vertical-align:middle;
+  box-shadow:0 0 8px #1689ff55;
+  flex-shrink:0;
+}
+
+#detailPage {
+  display:none;
+  width:88%;
+  max-width:900px;
+  margin:35px auto;
+  padding:25px;
+  background:#151515;
+  border:1px solid #292929;
+  border-radius:15px;
+}
+
+.detail-image {
+  display:block;
+  width:100%;
+  max-height:430px;
+  object-fit:cover;
+  border-radius:12px;
+  margin:20px 0;
+}
+
+.detail-title {
+  font-size:clamp(23px,5vw,36px);
+  line-height:1.7;
+}
+
+.detail-content {
+  color:#ccc;
+  line-height:2.2;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.back-button { margin-bottom:20px; }
+
+.image-preview {
+  display:none;
+  width:100%;
+  max-height:240px;
+  object-fit:contain;
+  border-radius:10px;
+  background:#080808;
+  margin:12px 0;
+}
+
+.file-label {
+  display:block;
+  padding:13px;
+  border:1px dashed #555;
+  border-radius:9px;
+  color:#ddd;
+  text-align:center;
+  cursor:pointer;
+  margin:12px 0;
+}
+
+.file-label input { display:none; }
+
+footer {
+  text-align:center;
+  padding:30px;
+  color:#666;
+  border-top:1px solid #222;
+  margin-top:60px;
+}
+
+@media(max-width:600px) {
+  header { padding:15px 5%; }
+  .logo { font-size:18px; }
+  .hero { width:92%; padding:38px 20px; }
+  .section { width:92%; }
+  nav { padding:12px 4%; }
+  #detailPage { width:92%; padding:17px; }
+  .panel { width:92%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">IRAN <span>TOM</span> HUB</div>
+  <button id="loginOpen" type="button">مدیریت</button>
+</header>
+
+<nav>
+  <button class="active" data-category="all">خانه</button>
+  <button data-category="news">اخبار</button>
+  <button data-category="trends">ترندها</button>
+  <button data-category="guides">آموزش</button>
+  <button data-category="items">ترفندها</button>
+</nav>
+
+<section class="hero" id="hero">
+  <h1>WELCOME TO <span>IRAN TOM HUB</span></h1>
+  <p>مرجع اخبار، ترندها، آموزش و ترفندهای دنیای بازی</p>
+</section>
+
+<section class="section" id="mainSection">
+  <h2 class="section-title" id="sectionTitle">آخرین مطالب</h2>
+
+  <div class="search-box">
+    <span class="search-icon">⌕</span>
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="جست‌وجو در اخبار، آموزش‌ها و ترفندها..."
+      autocomplete="off">
+    <p class="search-hint">عنوان یا بخشی از متن مطلب را جست‌وجو کن.</p>
+  </div>
+
+  <div class="posts" id="posts">
+    <div class="empty">در حال دریافت مطالب...</div>
+  </div>
+</section>
+
+<section id="detailPage">
+  <button class="secondary back-button" id="backButton">
+    بازگشت
+  </button>
+  <div id="detailContent"></div>
+</section>
+
+<section class="panel" id="loginPanel">
+  <h2>ورود مدیر</h2>
+  <form id="loginForm">
+    <input id="email" type="email" placeholder="ایمیل مدیر" required>
+    <input id="password" type="password" placeholder="رمز عبور" required>
+    <button type="submit">ورود</button>
+  </form>
+  <p class="status" id="loginStatus"></p>
+</section>
+
+<section class="panel" id="adminPanel">
+  <h2>پنل مدیریت</h2>
+  <p class="status">مدیریت تمام بخش‌های سایت</p>
+
+  <form id="postForm">
+    <input id="postTitle" placeholder="عنوان مطلب" required>
+
+    <select id="postCategory">
+      <option value="news">اخبار</option>
+      <option value="trends">ترندها</option>
+      <option value="guides">آموزش</option>
+      <option value="items">ترفندها</option>
+    </select>
+
+    <textarea id="postContent" placeholder="متن مطلب..." required></textarea>
+
+    <label class="file-label">
+      انتخاب عکس از گالری گوشی
+      <input id="postFile" type="file" accept="image/*">
+    </label>
+
+    <img id="imagePreview" class="image-preview" alt="پیش‌نمایش عکس">
+
+    <input id="postImage" type="url"
+      placeholder="یا لینک مستقیم عکس (اختیاری)">
+
+    <label class="check">
+      <input type="checkbox" id="published">
+      انتشار عمومی مطلب
+    </label>
+
+    <button type="submit" id="savePost">انتشار مطلب</button>
+    <button type="button" class="secondary" id="cancelEdit"
+      style="display:none">لغو ویرایش</button>
+  </form>
+
+  <p class="status" id="adminStatus"></p>
+  <button class="secondary" id="logout" type="button">خروج از حساب</button>
+</section>
+
+<footer>
+  IRAN TOM HUB © 2026
+  <br>
+  ساخته‌شده برای جامعه ایران تام
+</footer>
+
+<script>
+const loginOpenButton = document.getElementById("loginOpen");
+const loginPanelElement = document.getElementById("loginPanel");
+
+loginOpenButton.addEventListener("click", () => {
+  const visible = loginPanelElement.style.display === "block";
+  loginPanelElement.style.display = visible ? "none" : "block";
+
+  if (!visible) {
+    loginPanelElement.scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
+  }
+});
+</script>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  doc,
+  serverTimestamp,
+  query,
+  where,
+  increment
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+import {
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL,
+  deleteObject
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDv3oS9p32FhAncwS6ocnzJ9wL-UECQyeQ",
+  authDomain: "iran-tom-hub.firebaseapp.com",
+  projectId: "iran-tom-hub",
+  storageBucket: "iran-tom-hub.firebasestorage.app",
+  messagingSenderId: "456048130491",
+  appId: "1:456048130491:web:603b9e3674334f7cd86c9e",
+  measurementId: "G-GHCCC946H2"
+};
+
+const ADMIN_UID = "6a0L5RtMdiXSoA1p2IbmjUi0BxX2";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+
+const postsElement = document.getElementById("posts");
+const loginPanel = document.getElementById("loginPanel");
+const adminPanel = document.getElementById("adminPanel");
+const mainSection = document.getElementById("mainSection");
+const detailPage = document.getElementById("detailPage");
+const detailContent = document.getElementById("detailContent");
+const searchInput = document.getElementById("searchInput");
+
+const fileInput = document.getElementById("postFile");
+const imagePreview = document.getElementById("imagePreview");
+const imageURLInput = document.getElementById("postImage");
+
+let currentUser = null;
+let currentCategory = "all";
+let editingId = null;
+let editingPost = null;
+let postsCache = [];
+let previousCategory = "all";
+
+/* جلوگیری از ثبت چندباره بازدید در یک بارگذاری صفحه */
+const viewedPostIds = new Set();
+
+const categoryNames = {
+  news:"اخبار",
+  trends:"ترندها",
+  guides:"آموزش",
+  items:"ترفندها"
+};
+
+function normalizeSearch(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[يى]/g,"ی")
+    .replace(/ك/g,"ک")
+    .replace(/ۀ/g,"ه")
+    .replace(/ة/g,"ه")
+    .replace(/\u200c/g," ")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function validImageURL(value) {
+  if (!value) return true;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+function verifiedBadge(post) {
+  return post.published
+    ? '<span class="verified-badge" title="مطلب منتشرشده">✓</span>'
+    : "";
+}
+
+function status(element,message) {
+  element.textContent = message;
+}
+
+function isAdmin() {
+  return currentUser?.uid === ADMIN_UID;
+}
+
+function showMain() {
+  detailPage.style.display = "none";
+  mainSection.style.display = "block";
+  document.getElementById("hero").style.display = "block";
+}
+
+function showImagePreview(url) {
+  if (!url) {
+    imagePreview.style.display = "none";
+    imagePreview.removeAttribute("src");
+    return;
+  }
+
+  imagePreview.src = url;
+  imagePreview.style.display = "block";
+}
+
+fileInput.addEventListener("change", () => {
+  const file = fileInput.files[0];
+
+  if (!file) {
+    showImagePreview(imageURLInput.value.trim());
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    status(document.getElementById("adminStatus"),"فقط فایل تصویری انتخاب کن.");
+    fileInput.value = "";
+    return;
+  }
+
+  if (file.size > 10 * 1024 * 1024) {
+    status(document.getElementById("adminStatus"),"حجم عکس باید کمتر از ۱۰ مگابایت باشد.");
+    fileInput.value = "";
+    return;
+  }
+
+  showImagePreview(URL.createObjectURL(file));
+});
+
+imageURLInput.addEventListener("input", () => {
+  if (!fileInput.files[0]) {
+    showImagePreview(imageURLInput.value.trim());
+  }
+});
+
+async function loadPosts() {
+  postsElement.innerHTML =
+    '<div class="empty">در حال دریافت مطالب...</div>';
+
+  try {
+    let result;
+
+    if (isAdmin()) {
+      result = await getDocs(collection(db,"posts"));
+    } else {
+      const publicQuery = query(
+        collection(db,"posts"),
+        where("published","==",true)
+      );
+      result = await getDocs(publicQuery);
+    }
+
+    postsCache = result.docs.map(item => ({
+      id:item.id,
+      ...item.data()
+    }));
+
+    postsCache.sort((a,b) => {
+      const aTime = a.createdAt?.seconds || 0;
+      const bTime = b.createdAt?.seconds || 0;
+      return bTime - aTime;
+    });
+
+    renderPosts();
+
+  } catch(error) {
+    console.error("LOAD ERROR:",error);
+    postsElement.innerHTML =
+      '<div class="empty">دریافت مطالب ناموفق بود. اتصال را بررسی کن.</div>';
+  }
+}
+
+/* ثبت بازدید در Firestore */
+async function registerPostView(postId) {
+  const post = postsCache.find(item => item.id === postId);
+
+  if (!post || !post.published) return;
+  if (viewedPostIds.has(postId)) return;
+
+  viewedPostIds.add(postId);
+
+  try {
+    await updateDoc(doc(db,"posts",postId), {
+      viewCount: increment(1)
+    });
+
+    post.viewCount = (Number(post.viewCount) || 0) + 1;
+
+    const countElement = document.getElementById("detailViews");
+
+    if (countElement) {
+      countElement.textContent =
+        "بازدید: " + post.viewCount.toLocaleString("fa-IR");
+    }
+
+    renderPosts();
+
+  } catch(error) {
+    viewedPostIds.delete(postId);
+    console.error("VIEW COUNT ERROR:",error);
+  }
+}
+
+function renderPosts() {
+  const searchTerm = normalizeSearch(searchInput.value);
+
+  const visiblePosts = postsCache.filter(post => {
+    const categoryMatches =
+      currentCategory === "all" ||
+      post.category === currentCategory;
+
+    const searchableText = normalizeSearch(
+      (post.title || "") + " " + (post.content || "")
+    );
+
+    const searchMatches =
+      !searchTerm || searchableText.includes(searchTerm);
+
+    return categoryMatches &&
+      searchMatches &&
+      (post.published || isAdmin());
+  });
+
+  if (!visiblePosts.length) {
+    postsElement.innerHTML =
+      `<div class="empty">${
+        searchTerm
+          ? "مطلبی با این عبارت پیدا نشد."
+          : "هنوز مطلبی منتشر نشده است."
+      }</div>`;
+    return;
+  }
+
+  postsElement.innerHTML = visiblePosts.map(post => {
+    const imageURL = post.imageURL || "";
+
+    return `
+      <article class="post">
+        ${validImageURL(imageURL) && imageURL ? `
+          <img
+            class="post-image"
+            src="${escapeHTML(imageURL)}"
+            alt="${escapeHTML(post.title)}"
+            data-open="${escapeHTML(post.id)}"
+            loading="lazy">
+        ` : ""}
+
+        <div class="post-body">
+          <span class="category">
+            ${escapeHTML(categoryNames[post.category] || "مطالب")}
+          </span>
+
+          <h3>
+            ${escapeHTML(post.title)}
+            ${verifiedBadge(post)}
+          </h3>
+
+          <p class="view-count">
+            بازدید: ${(Number(post.viewCount) || 0).toLocaleString("fa-IR")}
+          </p>
+
+          <p>${escapeHTML(post.content || "").slice(0,180)}${(post.content || "").length > 180 ? "..." : ""}</p>
+
+          <button class="secondary" data-open="${escapeHTML(post.id)}">
+            مشاهده مطلب
+          </button>
+
+          ${isAdmin() ? `
+            <div class="post-actions">
+              <button class="secondary" data-edit="${escapeHTML(post.id)}">ویرایش</button>
+              <button class="danger" data-delete="${escapeHTML(post.id)}">حذف</button>
+            </div>
+          ` : ""}
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+searchInput.addEventListener("input", () => {
+  renderPosts();
+});
+
+function openPost(postId) {
+  const post = postsCache.find(item => item.id === postId);
+
+  if (!post) return;
+  if (!post.published && !isAdmin()) return;
+
+  previousCategory = currentCategory;
+
+  document.getElementById("hero").style.display = "none";
+  mainSection.style.display = "none";
+  detailPage.style.display = "block";
+
+  const imageURL = post.imageURL || "";
+
+  detailContent.innerHTML = `
+    <span class="category">
+      ${escapeHTML(categoryNames[post.category] || "مطالب")}
+    </span>
+
+    <h1 class="detail-title">
+      ${escapeHTML(post.title)}
+      ${verifiedBadge(post)}
+    </h1>
+
+    <p id="detailViews" class="view-count">
+      بازدید: ${(Number(post.viewCount) || 0).toLocaleString("fa-IR")}
+    </p>
+
+    ${validImageURL(imageURL) && imageURL ? `
+      <img class="detail-image"
+        src="${escapeHTML(imageURL)}"
+        alt="${escapeHTML(post.title)}">
+    ` : ""}
+
+    <div class="detail-content">
+      ${escapeHTML(post.content || "")}
+    </div>
+
+    ${isAdmin() ? `
+      <div class="post-actions">
+        <button class="secondary" data-edit="${escapeHTML(post.id)}">ویرایش</button>
+        <button class="danger" data-delete="${escapeHTML(post.id)}">حذف</button>
+      </div>
+    ` : ""}
+  `;
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  registerPostView(postId);
+}
+
+function closeDetail() {
+  showMain();
+
+  currentCategory = previousCategory;
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.category === currentCategory
+    );
+  });
+
+  document.getElementById("sectionTitle").textContent =
+    currentCategory === "all"
+      ? "آخرین مطالب"
+      : categoryNames[currentCategory];
+
+  renderPosts();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.getElementById("backButton").addEventListener("click",closeDetail);
+
+document.getElementById("loginForm").addEventListener("submit",
+async event => {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("loginStatus");
+
+  status(message,"در حال ورود...");
+
+  try {
+    const result = await signInWithEmailAndPassword(auth,email,password);
+
+    if (result.user.uid !== ADMIN_UID) {
+      await signOut(auth);
+      status(message,"این حساب اجازه مدیریت ندارد.");
+      return;
+    }
+
+    status(message,"ورود موفق بود.");
+
+  } catch(error) {
+    console.error("LOGIN ERROR:",error);
+    status(message,"خطای ورود: " + error.code);
+  }
+});
+
+onAuthStateChanged(auth,async user => {
+  currentUser = user;
+
+  adminPanel.style.display = isAdmin() ? "block" : "none";
+  document.getElementById("loginOpen").style.display =
+    isAdmin() ? "none" : "block";
+
+  if (isAdmin()) {
+    loginPanel.style.display = "none";
+  }
+
+  await loadPosts();
+});
+
+async function uploadImage(file) {
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path = "posts/" + Date.now() + "_" + safeName;
+  const imageRef = ref(storage,path);
+
+  await uploadBytes(imageRef,file,{
+    contentType:file.type
+  });
+
+  const downloadURL = await getDownloadURL(imageRef);
+
+  return {
+    imageURL:downloadURL,
+    imagePath:path
+  };
+}
+
+async function removeStoredImage(path) {
+  if (!path) return;
+
+  try {
+    await deleteObject(ref(storage,path));
+  } catch(error) {
+    console.warn("IMAGE DELETE WARNING:",error);
+  }
+}
+
+function resetPostForm() {
+  document.getElementById("postForm").reset();
+
+  fileInput.value = "";
+  imageURLInput.value = "";
+
+  showImagePreview("");
+
+  editingId = null;
+  editingPost = null;
+
+  document.getElementById("savePost").textContent = "انتشار مطلب";
+  document.getElementById("cancelEdit").style.display = "none";
+}
+
+document.getElementById("postForm").addEventListener("submit",
+async event => {
+  event.preventDefault();
+
+  if (!isAdmin()) return;
+
+  const title = document.getElementById("postTitle").value.trim();
+  const category = document.getElementById("postCategory").value;
+  const content = document.getElementById("postContent").value.trim();
+  const published = document.getElementById("published").checked;
+  const selectedFile = fileInput.files[0];
+  const manualURL = imageURLInput.value.trim();
+  const message = document.getElementById("adminStatus");
+  const saveButton = document.getElementById("savePost");
+
+  if (!title || !content) {
+    status(message,"عنوان و متن مطلب الزامی است.");
+    return;
+  }
+
+  if (!selectedFile && !validImageURL(manualURL)) {
+    status(message,"لینک عکس معتبر نیست.");
+    return;
+  }
+
+  saveButton.disabled = true;
+
+  try {
+    status(message,"در حال آماده‌سازی مطلب...");
+
+    let imageURL = manualURL;
+    let imagePath = editingPost?.imagePath || "";
+
+    if (!selectedFile && !imageURL && editingPost?.imageURL) {
+      imageURL = editingPost.imageURL;
+    }
+
+    if (selectedFile) {
+      status(message,"در حال آپلود عکس...");
+
+      const uploaded = await uploadImage(selectedFile);
+      imageURL = uploaded.imageURL;
+      imagePath = uploaded.imagePath;
+    }
+
+    const data = {
+      title,
+      category,
+      content,
+      imageURL,
+      imagePath,
+      published
+    };
+
+    if (editingId) {
+      await updateDoc(doc(db,"posts",editingId),data);
+
+      if (
+        selectedFile &&
+        editingPost?.imagePath &&
+        editingPost.imagePath !== imagePath
+      ) {
+        await removeStoredImage(editingPost.imagePath);
+      }
+
+    } else {
+      await addDoc(collection(db,"posts"),{
+        ...data,
+        viewCount:0,
+        createdAt:serverTimestamp()
+      });
+    }
+
+    resetPostForm();
+
+    status(message,"مطلب با موفقیت ذخیره شد.");
+    await loadPosts();
+
+  } catch(error) {
+    console.error("SAVE ERROR:",error);
+    status(message,"خطا در ذخیره یا آپلود عکس: " + error.message);
+
+  } finally {
+    saveButton.disabled = false;
+  }
+});
+
+function editPost(postId) {
+  const post = postsCache.find(item => item.id === postId);
+
+  if (!post || !isAdmin()) return;
+
+  editingId = postId;
+  editingPost = post;
+
+  document.getElementById("postTitle").value = post.title || "";
+  document.getElementById("postCategory").value = post.category || "news";
+  document.getElementById("postContent").value = post.content || "";
+  document.getElementById("postImage").value = post.imageURL || "";
+  document.getElementById("published").checked = !!post.published;
+
+  fileInput.value = "";
+  showImagePreview(post.imageURL || "");
+
+  document.getElementById("savePost").textContent = "ذخیره تغییرات";
+  document.getElementById("cancelEdit").style.display = "inline-block";
+
+  adminPanel.scrollIntoView({behavior:"smooth"});
+}
+
+async function deletePost(postId) {
+  if (!isAdmin()) return;
+  if (!confirm("این مطلب حذف شود؟")) return;
+
+  try {
+    const post = postsCache.find(item => item.id === postId);
+
+    await deleteDoc(doc(db,"posts",postId));
+
+    if (post?.imagePath) {
+      await removeStoredImage(post.imagePath);
+    }
+
+    if (detailPage.style.display === "block") {
+      showMain();
+    }
+
+    status(document.getElementById("adminStatus"),"مطلب حذف شد.");
+    await loadPosts();
+
+  } catch(error) {
+    console.error("DELETE ERROR:",error);
+    status(document.getElementById("adminStatus"),"حذف ناموفق بود.");
+  }
+}
+
+postsElement.addEventListener("click",async event => {
+  const target = event.target.closest("[data-open],[data-edit],[data-delete]");
+  if (!target) return;
+
+  if (target.dataset.open) {
+    openPost(target.dataset.open);
+    return;
+  }
+
+  if (target.dataset.edit) {
+    editPost(target.dataset.edit);
+    return;
+  }
+
+  if (target.dataset.delete) {
+    await deletePost(target.dataset.delete);
+  }
+});
+
+detailContent.addEventListener("click",async event => {
+  const target = event.target.closest("[data-edit],[data-delete]");
+  if (!target) return;
+
+  if (target.dataset.edit) {
+    editPost(target.dataset.edit);
+    showMain();
+    return;
+  }
+
+  if (target.dataset.delete) {
+    await deletePost(target.dataset.delete);
+  }
+});
+
+document.getElementById("cancelEdit").addEventListener("click",() => {
+  resetPostForm();
+  status(document.getElementById("adminStatus"),"ویرایش لغو شد.");
+});
+
+document.getElementById("logout").addEventListener("click",async () => {
+  await signOut(auth);
+});
+
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click",() => {
+    showMain();
+
+    document.querySelectorAll("nav button").forEach(item =>
+      item.classList.remove("active")
+    );
+
+    button.classList.add("active");
+    currentCategory = button.dataset.category;
+
+    document.getElementById("sectionTitle").textContent =
+      currentCategory === "all"
+        ? "آخرین مطالب"
+        : categoryNames[currentCategory];
+
+    renderPosts();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+});
+</script>
+
+</body>
+</html>
