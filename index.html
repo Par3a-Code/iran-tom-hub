@@ -32,9 +32,16 @@ header {
   display:flex;
   align-items:center;
   justify-content:space-between;
+  gap:10px;
   position:sticky;
   top:0;
   z-index:5;
+}
+
+.header-actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
 }
 
 .logo {
@@ -357,6 +364,18 @@ textarea {
 
 .file-label input { display:none; }
 
+.profile-info {
+  background:#101010;
+  border:1px solid #292929;
+  border-radius:10px;
+  padding:15px;
+  margin:15px 0;
+  line-height:2;
+  overflow-wrap:anywhere;
+}
+
+.profile-info strong { color:white; }
+
 footer {
   text-align:center;
   padding:30px;
@@ -367,13 +386,15 @@ footer {
 
 @media(max-width:600px) {
   header { padding:15px 5%; }
-  .logo { font-size:18px; }
+  .logo { font-size:16px; }
+  header button { padding:9px 11px; font-size:12px; }
   .hero { width:92%; padding:38px 20px; }
   .section { width:92%; }
   nav { padding:12px 4%; }
   #detailPage { width:92%; padding:17px; }
   .panel { width:92%; }
 }
+
 </style>
 </head>
 
@@ -381,7 +402,11 @@ footer {
 
 <header>
   <div class="logo">IRAN <span>TOM</span> HUB</div>
-  <button id="loginOpen" type="button">مدیریت</button>
+
+  <div class="header-actions">
+    <button id="accountOpen" type="button">حساب کاربری</button>
+    <button id="loginOpen" type="button">مدیریت</button>
+  </div>
 </header>
 
 <nav>
@@ -416,22 +441,85 @@ footer {
 </section>
 
 <section id="detailPage">
-  <button class="secondary back-button" id="backButton">
-    بازگشت
-  </button>
+  <button class="secondary back-button" id="backButton">بازگشت</button>
   <div id="detailContent"></div>
 </section>
 
+<!-- پنل حساب کاربران -->
+<section class="panel" id="accountPanel">
+  <h2>حساب کاربری</h2>
+
+  <div id="accountForms">
+    <form id="accountLoginForm">
+      <h3>ورود به حساب</h3>
+
+      <input id="accountLoginEmail" type="email"
+        placeholder="ایمیل" autocomplete="email" required>
+
+      <input id="accountLoginPassword" type="password"
+        placeholder="رمز عبور" autocomplete="current-password" required>
+
+      <button type="submit" id="accountLoginButton">ورود</button>
+    </form>
+
+    <hr style="border-color:#292929;margin:25px 0">
+
+    <form id="registerForm">
+      <h3>ساخت حساب جدید</h3>
+
+      <input id="registerName" maxlength="40"
+        placeholder="نام نمایشی یا لقب" required>
+
+      <input id="registerEmail" type="email"
+        placeholder="ایمیل" autocomplete="email" required>
+
+      <input id="registerPassword" type="password"
+        placeholder="رمز عبور (حداقل ۶ کاراکتر)"
+        minlength="6" autocomplete="new-password" required>
+
+      <button type="submit" id="registerButton">ثبت‌نام</button>
+    </form>
+  </div>
+
+  <div id="userProfile" style="display:none">
+    <h3>پروفایل من</h3>
+
+    <div class="profile-info">
+      <div>نام نمایشی: <strong id="profileName"></strong></div>
+      <div>ایمیل: <strong id="profileEmail"></strong></div>
+    </div>
+
+    <form id="profileForm">
+      <input id="newProfileName" maxlength="40"
+        placeholder="نام نمایشی جدید" required>
+
+      <button type="submit" id="profileSaveButton">
+        ذخیره تغییرات
+      </button>
+    </form>
+
+    <button class="secondary" id="userLogout" type="button">
+      خروج از حساب
+    </button>
+  </div>
+
+  <p class="status" id="accountStatus"></p>
+</section>
+
+<!-- پنل ورود مدیر -->
 <section class="panel" id="loginPanel">
   <h2>ورود مدیر</h2>
+
   <form id="loginForm">
     <input id="email" type="email" placeholder="ایمیل مدیر" required>
     <input id="password" type="password" placeholder="رمز عبور" required>
     <button type="submit">ورود</button>
   </form>
+
   <p class="status" id="loginStatus"></p>
 </section>
 
+<!-- پنل مدیریت -->
 <section class="panel" id="adminPanel">
   <h2>پنل مدیریت</h2>
   <p class="status">مدیریت تمام بخش‌های سایت</p>
@@ -464,12 +552,13 @@ footer {
     </label>
 
     <button type="submit" id="savePost">انتشار مطلب</button>
+
     <button type="button" class="secondary" id="cancelEdit"
       style="display:none">لغو ویرایش</button>
   </form>
 
   <p class="status" id="adminStatus"></p>
-  <button class="secondary" id="logout" type="button">خروج از حساب</button>
+  <button class="secondary" id="logout" type="button">خروج از حساب مدیر</button>
 </section>
 
 <footer>
@@ -478,23 +567,6 @@ footer {
   ساخته‌شده برای جامعه ایران تام
 </footer>
 
-<script>
-const loginOpenButton = document.getElementById("loginOpen");
-const loginPanelElement = document.getElementById("loginPanel");
-
-loginOpenButton.addEventListener("click", () => {
-  const visible = loginPanelElement.style.display === "block";
-  loginPanelElement.style.display = visible ? "none" : "block";
-
-  if (!visible) {
-    loginPanelElement.scrollIntoView({
-      behavior:"smooth",
-      block:"center"
-    });
-  }
-});
-</script>
-
 <script type="module">
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -502,6 +574,8 @@ import { initializeApp } from
 import {
   getAuth,
   signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
   onAuthStateChanged,
   signOut
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
@@ -514,6 +588,7 @@ import {
   updateDoc,
   deleteDoc,
   doc,
+  setDoc,
   serverTimestamp,
   query,
   where,
@@ -545,17 +620,22 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const storage = getStorage(app);
 
-const postsElement = document.getElementById("posts");
-const loginPanel = document.getElementById("loginPanel");
-const adminPanel = document.getElementById("adminPanel");
-const mainSection = document.getElementById("mainSection");
-const detailPage = document.getElementById("detailPage");
-const detailContent = document.getElementById("detailContent");
-const searchInput = document.getElementById("searchInput");
+const $ = id => document.getElementById(id);
 
-const fileInput = document.getElementById("postFile");
-const imagePreview = document.getElementById("imagePreview");
-const imageURLInput = document.getElementById("postImage");
+const postsElement = $("posts");
+const loginPanel = $("loginPanel");
+const adminPanel = $("adminPanel");
+const accountPanel = $("accountPanel");
+const accountForms = $("accountForms");
+const userProfile = $("userProfile");
+const mainSection = $("mainSection");
+const detailPage = $("detailPage");
+const detailContent = $("detailContent");
+const searchInput = $("searchInput");
+
+const fileInput = $("postFile");
+const imagePreview = $("imagePreview");
+const imageURLInput = $("postImage");
 
 let currentUser = null;
 let currentCategory = "all";
@@ -564,7 +644,6 @@ let editingPost = null;
 let postsCache = [];
 let previousCategory = "all";
 
-/* جلوگیری از ثبت چندباره بازدید در یک بارگذاری صفحه */
 const viewedPostIds = new Set();
 
 const categoryNames = {
@@ -598,6 +677,7 @@ function escapeHTML(value) {
 
 function validImageURL(value) {
   if (!value) return true;
+
   try {
     const url = new URL(value);
     return url.protocol === "https:" || url.protocol === "http:";
@@ -623,7 +703,12 @@ function isAdmin() {
 function showMain() {
   detailPage.style.display = "none";
   mainSection.style.display = "block";
-  document.getElementById("hero").style.display = "block";
+  $("hero").style.display = "block";
+}
+
+function closeAccountPanels() {
+  accountPanel.style.display = "none";
+  loginPanel.style.display = "none";
 }
 
 function showImagePreview(url) {
@@ -637,7 +722,220 @@ function showImagePreview(url) {
   imagePreview.style.display = "block";
 }
 
-fileInput.addEventListener("change", () => {
+function showAccountPanel() {
+  loginPanel.style.display = "none";
+  accountPanel.style.display = "block";
+
+  if (currentUser && !isAdmin()) {
+    accountForms.style.display = "none";
+    userProfile.style.display = "block";
+    renderUserProfile();
+  } else {
+    accountForms.style.display = "block";
+    userProfile.style.display = "none";
+  }
+
+  accountPanel.scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+function renderUserProfile() {
+  if (!currentUser || isAdmin()) return;
+
+  $("profileName").textContent =
+    currentUser.displayName || "بدون نام";
+
+  $("profileEmail").textContent =
+    currentUser.email || "";
+
+  $("newProfileName").value =
+    currentUser.displayName || "";
+}
+
+/* دکمه‌های بالای سایت */
+$("accountOpen").addEventListener("click",showAccountPanel);
+
+$("loginOpen").addEventListener("click",() => {
+  accountPanel.style.display = "none";
+
+  const visible = loginPanel.style.display === "block";
+  loginPanel.style.display = visible ? "none" : "block";
+
+  if (!visible) {
+    loginPanel.scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
+  }
+});
+
+/* ثبت‌نام کاربر */
+$("registerForm").addEventListener("submit",async event => {
+  event.preventDefault();
+
+  const name = $("registerName").value.trim();
+  const email = $("registerEmail").value.trim();
+  const password = $("registerPassword").value;
+  const message = $("accountStatus");
+  const button = $("registerButton");
+
+  if (!name || name.length > 40) {
+    status(message,"نام نمایشی باید بین ۱ تا ۴۰ کاراکتر باشد.");
+    return;
+  }
+
+  if (password.length < 6) {
+    status(message,"رمز عبور باید حداقل ۶ کاراکتر باشد.");
+    return;
+  }
+
+  button.disabled = true;
+  status(message,"در حال ساخت حساب...");
+
+  try {
+    const result = await createUserWithEmailAndPassword(
+      auth,email,password
+    );
+
+    await updateProfile(result.user,{
+      displayName:name
+    });
+
+    await setDoc(doc(db,"users",result.user.uid),{
+      displayName:name,
+      email:result.user.email,
+      createdAt:serverTimestamp()
+    });
+
+    await result.user.reload();
+    currentUser = auth.currentUser;
+
+    renderUserProfile();
+    accountForms.style.display = "none";
+    userProfile.style.display = "block";
+
+    status(message,"حساب کاربری با موفقیت ساخته شد.");
+
+  } catch(error) {
+    console.error("REGISTER ERROR:",error);
+
+    const messages = {
+      "auth/email-already-in-use":"این ایمیل قبلاً ثبت شده است.",
+      "auth/invalid-email":"ایمیل معتبر نیست.",
+      "auth/weak-password":"رمز عبور ضعیف است.",
+      "auth/network-request-failed":"اتصال اینترنت را بررسی کن."
+    };
+
+    status(message,messages[error.code] || "خطا در ثبت‌نام: " + error.code);
+
+  } finally {
+    button.disabled = false;
+  }
+});
+
+/* ورود کاربر عادی */
+$("accountLoginForm").addEventListener("submit",async event => {
+  event.preventDefault();
+
+  const email = $("accountLoginEmail").value.trim();
+  const password = $("accountLoginPassword").value;
+  const button = $("accountLoginButton");
+  const message = $("accountStatus");
+
+  button.disabled = true;
+  status(message,"در حال ورود...");
+
+  try {
+    const result = await signInWithEmailAndPassword(
+      auth,email,password
+    );
+
+    if (result.user.uid === ADMIN_UID) {
+      status(message,"این حساب مدیر است. از بخش مدیریت وارد شو.");
+      await signOut(auth);
+      return;
+    }
+
+    accountForms.style.display = "none";
+    userProfile.style.display = "block";
+
+    status(message,"ورود موفق بود.");
+
+  } catch(error) {
+    console.error("ACCOUNT LOGIN ERROR:",error);
+
+    const messages = {
+      "auth/invalid-credential":"ایمیل یا رمز عبور اشتباه است.",
+      "auth/invalid-email":"ایمیل معتبر نیست.",
+      "auth/too-many-requests":"تعداد تلاش‌ها زیاد است. بعداً دوباره امتحان کن.",
+      "auth/network-request-failed":"اتصال اینترنت را بررسی کن."
+    };
+
+    status(message,messages[error.code] || "خطای ورود: " + error.code);
+
+  } finally {
+    button.disabled = false;
+  }
+});
+
+/* ویرایش پروفایل */
+$("profileForm").addEventListener("submit",async event => {
+  event.preventDefault();
+
+  if (!currentUser || isAdmin()) return;
+
+  const name = $("newProfileName").value.trim();
+  const button = $("profileSaveButton");
+  const message = $("accountStatus");
+
+  if (!name || name.length > 40) {
+    status(message,"نام باید بین ۱ تا ۴۰ کاراکتر باشد.");
+    return;
+  }
+
+  button.disabled = true;
+  status(message,"در حال ذخیره...");
+
+  try {
+    await updateProfile(currentUser,{
+      displayName:name
+    });
+
+    await setDoc(doc(db,"users",currentUser.uid),{
+      displayName:name,
+      email:currentUser.email,
+      updatedAt:serverTimestamp()
+    },{merge:true});
+
+    await currentUser.reload();
+    currentUser = auth.currentUser;
+
+    renderUserProfile();
+    status(message,"نام نمایشی با موفقیت تغییر کرد.");
+
+  } catch(error) {
+    console.error("PROFILE ERROR:",error);
+    status(message,"خطا در ذخیره پروفایل: " + error.code);
+
+  } finally {
+    button.disabled = false;
+  }
+});
+
+/* خروج کاربر عادی */
+$("userLogout").addEventListener("click",async () => {
+  try {
+    await signOut(auth);
+    status($("accountStatus"),"از حساب خارج شدی.");
+  } catch(error) {
+    status($("accountStatus"),"خروج ناموفق بود.");
+  }
+});
+
+/* پیش‌نمایش عکس */
+fileInput.addEventListener("change",() => {
   const file = fileInput.files[0];
 
   if (!file) {
@@ -646,13 +944,13 @@ fileInput.addEventListener("change", () => {
   }
 
   if (!file.type.startsWith("image/")) {
-    status(document.getElementById("adminStatus"),"فقط فایل تصویری انتخاب کن.");
+    status($("adminStatus"),"فقط فایل تصویری انتخاب کن.");
     fileInput.value = "";
     return;
   }
 
   if (file.size > 10 * 1024 * 1024) {
-    status(document.getElementById("adminStatus"),"حجم عکس باید کمتر از ۱۰ مگابایت باشد.");
+    status($("adminStatus"),"حجم عکس باید کمتر از ۱۰ مگابایت باشد.");
     fileInput.value = "";
     return;
   }
@@ -660,12 +958,13 @@ fileInput.addEventListener("change", () => {
   showImagePreview(URL.createObjectURL(file));
 });
 
-imageURLInput.addEventListener("input", () => {
+imageURLInput.addEventListener("input",() => {
   if (!fileInput.files[0]) {
     showImagePreview(imageURLInput.value.trim());
   }
 });
 
+/* دریافت مطالب */
 async function loadPosts() {
   postsElement.innerHTML =
     '<div class="empty">در حال دریافت مطالب...</div>';
@@ -680,6 +979,7 @@ async function loadPosts() {
         collection(db,"posts"),
         where("published","==",true)
       );
+
       result = await getDocs(publicQuery);
     }
 
@@ -698,12 +998,13 @@ async function loadPosts() {
 
   } catch(error) {
     console.error("LOAD ERROR:",error);
+
     postsElement.innerHTML =
-      '<div class="empty">دریافت مطالب ناموفق بود. اتصال را بررسی کن.</div>';
+      '<div class="empty">دریافت مطالب ناموفق بود. اتصال یا قوانین Firestore را بررسی کن.</div>';
   }
 }
 
-/* ثبت بازدید در Firestore */
+/* شمارنده بازدید */
 async function registerPostView(postId) {
   const post = postsCache.find(item => item.id === postId);
 
@@ -713,13 +1014,13 @@ async function registerPostView(postId) {
   viewedPostIds.add(postId);
 
   try {
-    await updateDoc(doc(db,"posts",postId), {
-      viewCount: increment(1)
+    await updateDoc(doc(db,"posts",postId),{
+      viewCount:increment(1)
     });
 
     post.viewCount = (Number(post.viewCount) || 0) + 1;
 
-    const countElement = document.getElementById("detailViews");
+    const countElement = $("detailViews");
 
     if (countElement) {
       countElement.textContent =
@@ -734,6 +1035,7 @@ async function registerPostView(postId) {
   }
 }
 
+/* نمایش کارت مطالب */
 function renderPosts() {
   const searchTerm = normalizeSearch(searchInput.value);
 
@@ -761,6 +1063,7 @@ function renderPosts() {
           ? "مطلبی با این عبارت پیدا نشد."
           : "هنوز مطلبی منتشر نشده است."
       }</div>`;
+
     return;
   }
 
@@ -769,6 +1072,7 @@ function renderPosts() {
 
     return `
       <article class="post">
+
         ${validImageURL(imageURL) && imageURL ? `
           <img
             class="post-image"
@@ -779,6 +1083,7 @@ function renderPosts() {
         ` : ""}
 
         <div class="post-body">
+
           <span class="category">
             ${escapeHTML(categoryNames[post.category] || "مطالب")}
           </span>
@@ -804,16 +1109,16 @@ function renderPosts() {
               <button class="danger" data-delete="${escapeHTML(post.id)}">حذف</button>
             </div>
           ` : ""}
+
         </div>
       </article>
     `;
   }).join("");
 }
 
-searchInput.addEventListener("input", () => {
-  renderPosts();
-});
+searchInput.addEventListener("input",renderPosts);
 
+/* باز کردن مطلب */
 function openPost(postId) {
   const post = postsCache.find(item => item.id === postId);
 
@@ -822,7 +1127,7 @@ function openPost(postId) {
 
   previousCategory = currentCategory;
 
-  document.getElementById("hero").style.display = "none";
+  $("hero").style.display = "none";
   mainSection.style.display = "none";
   detailPage.style.display = "block";
 
@@ -877,7 +1182,7 @@ function closeDetail() {
     );
   });
 
-  document.getElementById("sectionTitle").textContent =
+  $("sectionTitle").textContent =
     currentCategory === "all"
       ? "آخرین مطالب"
       : categoryNames[currentCategory];
@@ -886,20 +1191,22 @@ function closeDetail() {
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-document.getElementById("backButton").addEventListener("click",closeDetail);
+$("backButton").addEventListener("click",closeDetail);
 
-document.getElementById("loginForm").addEventListener("submit",
-async event => {
+/* ورود مدیر */
+$("loginForm").addEventListener("submit",async event => {
   event.preventDefault();
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const message = document.getElementById("loginStatus");
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  const message = $("loginStatus");
 
   status(message,"در حال ورود...");
 
   try {
-    const result = await signInWithEmailAndPassword(auth,email,password);
+    const result = await signInWithEmailAndPassword(
+      auth,email,password
+    );
 
     if (result.user.uid !== ADMIN_UID) {
       await signOut(auth);
@@ -910,25 +1217,40 @@ async event => {
     status(message,"ورود موفق بود.");
 
   } catch(error) {
-    console.error("LOGIN ERROR:",error);
+    console.error("ADMIN LOGIN ERROR:",error);
     status(message,"خطای ورود: " + error.code);
   }
 });
 
+/* وضعیت ورود */
 onAuthStateChanged(auth,async user => {
   currentUser = user;
 
-  adminPanel.style.display = isAdmin() ? "block" : "none";
-  document.getElementById("loginOpen").style.display =
-    isAdmin() ? "none" : "block";
+  const admin = isAdmin();
 
-  if (isAdmin()) {
+  adminPanel.style.display = admin ? "block" : "none";
+  $("loginOpen").style.display = admin ? "none" : "block";
+
+  if (admin) {
     loginPanel.style.display = "none";
+    accountPanel.style.display = "none";
+  } else {
+    loginPanel.style.display = "none";
+
+    if (user) {
+      accountForms.style.display = "none";
+      userProfile.style.display = "block";
+      renderUserProfile();
+    } else {
+      accountForms.style.display = "block";
+      userProfile.style.display = "none";
+    }
   }
 
   await loadPosts();
 });
 
+/* آپلود عکس */
 async function uploadImage(file) {
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
   const path = "posts/" + Date.now() + "_" + safeName;
@@ -957,7 +1279,7 @@ async function removeStoredImage(path) {
 }
 
 function resetPostForm() {
-  document.getElementById("postForm").reset();
+  $("postForm").reset();
 
   fileInput.value = "";
   imageURLInput.value = "";
@@ -967,24 +1289,24 @@ function resetPostForm() {
   editingId = null;
   editingPost = null;
 
-  document.getElementById("savePost").textContent = "انتشار مطلب";
-  document.getElementById("cancelEdit").style.display = "none";
+  $("savePost").textContent = "انتشار مطلب";
+  $("cancelEdit").style.display = "none";
 }
 
-document.getElementById("postForm").addEventListener("submit",
-async event => {
+/* ثبت یا ویرایش مطلب */
+$("postForm").addEventListener("submit",async event => {
   event.preventDefault();
 
   if (!isAdmin()) return;
 
-  const title = document.getElementById("postTitle").value.trim();
-  const category = document.getElementById("postCategory").value;
-  const content = document.getElementById("postContent").value.trim();
-  const published = document.getElementById("published").checked;
+  const title = $("postTitle").value.trim();
+  const category = $("postCategory").value;
+  const content = $("postContent").value.trim();
+  const published = $("published").checked;
   const selectedFile = fileInput.files[0];
   const manualURL = imageURLInput.value.trim();
-  const message = document.getElementById("adminStatus");
-  const saveButton = document.getElementById("savePost");
+  const message = $("adminStatus");
+  const saveButton = $("savePost");
 
   if (!title || !content) {
     status(message,"عنوان و متن مطلب الزامی است.");
@@ -1058,6 +1380,7 @@ async event => {
   }
 });
 
+/* ویرایش مطلب */
 function editPost(postId) {
   const post = postsCache.find(item => item.id === postId);
 
@@ -1066,21 +1389,22 @@ function editPost(postId) {
   editingId = postId;
   editingPost = post;
 
-  document.getElementById("postTitle").value = post.title || "";
-  document.getElementById("postCategory").value = post.category || "news";
-  document.getElementById("postContent").value = post.content || "";
-  document.getElementById("postImage").value = post.imageURL || "";
-  document.getElementById("published").checked = !!post.published;
+  $("postTitle").value = post.title || "";
+  $("postCategory").value = post.category || "news";
+  $("postContent").value = post.content || "";
+  $("postImage").value = post.imageURL || "";
+  $("published").checked = !!post.published;
 
   fileInput.value = "";
   showImagePreview(post.imageURL || "");
 
-  document.getElementById("savePost").textContent = "ذخیره تغییرات";
-  document.getElementById("cancelEdit").style.display = "inline-block";
+  $("savePost").textContent = "ذخیره تغییرات";
+  $("cancelEdit").style.display = "inline-block";
 
   adminPanel.scrollIntoView({behavior:"smooth"});
 }
 
+/* حذف مطلب */
 async function deletePost(postId) {
   if (!isAdmin()) return;
   if (!confirm("این مطلب حذف شود؟")) return;
@@ -1098,15 +1422,16 @@ async function deletePost(postId) {
       showMain();
     }
 
-    status(document.getElementById("adminStatus"),"مطلب حذف شد.");
+    status($("adminStatus"),"مطلب حذف شد.");
     await loadPosts();
 
   } catch(error) {
     console.error("DELETE ERROR:",error);
-    status(document.getElementById("adminStatus"),"حذف ناموفق بود.");
+    status($("adminStatus"),"حذف ناموفق بود.");
   }
 }
 
+/* کلیک کارت‌ها */
 postsElement.addEventListener("click",async event => {
   const target = event.target.closest("[data-open],[data-edit],[data-delete]");
   if (!target) return;
@@ -1126,6 +1451,7 @@ postsElement.addEventListener("click",async event => {
   }
 });
 
+/* دکمه‌های صفحه جزئیات */
 detailContent.addEventListener("click",async event => {
   const target = event.target.closest("[data-edit],[data-delete]");
   if (!target) return;
@@ -1141,15 +1467,18 @@ detailContent.addEventListener("click",async event => {
   }
 });
 
-document.getElementById("cancelEdit").addEventListener("click",() => {
+/* لغو ویرایش */
+$("cancelEdit").addEventListener("click",() => {
   resetPostForm();
-  status(document.getElementById("adminStatus"),"ویرایش لغو شد.");
+  status($("adminStatus"),"ویرایش لغو شد.");
 });
 
-document.getElementById("logout").addEventListener("click",async () => {
+/* خروج مدیر */
+$("logout").addEventListener("click",async () => {
   await signOut(auth);
 });
 
+/* دسته‌بندی‌ها */
 document.querySelectorAll("nav button").forEach(button => {
   button.addEventListener("click",() => {
     showMain();
@@ -1161,7 +1490,7 @@ document.querySelectorAll("nav button").forEach(button => {
     button.classList.add("active");
     currentCategory = button.dataset.category;
 
-    document.getElementById("sectionTitle").textContent =
+    $("sectionTitle").textContent =
       currentCategory === "all"
         ? "آخرین مطالب"
         : categoryNames[currentCategory];
@@ -1170,6 +1499,7 @@ document.querySelectorAll("nav button").forEach(button => {
     window.scrollTo({top:0,behavior:"smooth"});
   });
 });
+
 </script>
 
 </body>
