@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -5,404 +6,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
 <title>IRAN TOM HUB</title>
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-
-:root {
-  --red:#ff202e;
-  --bg:#090909;
-  --panel:#151515;
-  --text:#f5f5f5;
+:root{--red:#ff202e;--bg:#090909;--panel:#151515;--text:#f5f5f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,sans-serif}
+header{background:#101010;border-bottom:1px solid #292929;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:900;color:var(--red);letter-spacing:1px}
+.logo span{color:white}
+button{background:var(--red);color:white;border:0;border-radius:9px;padding:10px 17px;font-family:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+nav{display:flex;gap:10px;overflow-x:auto;padding:15px 6%;background:#101010}
+nav button{background:#202020;color:#bbb;white-space:nowrap}
+nav button.active{background:var(--red);color:white}
+.hero{margin:25px auto;width:88%;padding:55px 25px;border:1px solid #4b1116;border-radius:18px;background:radial-gradient(ellipse at 80% 20%,#641018 0%,transparent 55%),linear-gradient(130deg,#19090b,#090909 70%)}
+.hero h1{font-size:clamp(30px,7vw,55px);margin:0 0 10px;font-weight:900}
+.hero h1 span{color:var(--red)}
+.hero p{color:#aaa}
+.section{width:88%;margin:35px auto}
+.section-title{border-right:4px solid var(--red);padding-right:12px;margin-bottom:20px}
+.search-box{position:relative;margin-bottom:22px}
+.search-box input{width:100%;margin:0;padding:15px 45px 15px 15px;border:1px solid #333;border-radius:12px;background:#151515;color:white;font-family:inherit;font-size:15px;outline:none}
+.search-box input:focus{border-color:var(--red)}
+.search-icon{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:var(--red);font-size:19px}
+.search-hint{color:#777;font-size:12px;margin:9px 5px 0}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:17px}
+.post{background:var(--panel);border:1px solid #292929;border-radius:13px;overflow:hidden;transition:.2s}
+.post:hover{border-color:var(--red);transform:translateY(-3px)}
+.post-image{display:block;width:100%;height:190px;object-fit:cover;background:#090909;cursor:pointer}
+.post-body{padding:18px}
+.category{color:var(--red);font-size:12px;font-weight:800}
+.post h3{margin:12px 0;line-height:1.8}
+.post p{color:#aaa;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.post small{color:#777}
+.view-count{color:#888!important;font-size:12px;margin:5px 0 12px}
+.post-actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
+.post-actions button{font-size:12px;padding:7px 12px}
+.secondary{background:#333}
+.danger{background:#8d1018}
+.empty{color:#777;text-align:center;padding:35px;background:#121212;border-radius:12px;grid-column:1/-1}
+.panel{display:none;width:88%;max-width:650px;margin:30px auto;padding:22px;background:#151515;border:1px solid #3b171a;border-radius:15px}
+.panel h2{color:var(--red)}
+input,textarea,select{display:block;width:100%;margin:12px 0;padding:13px;border-radius:9px;border:1px solid #333;background:#090909;color:white;font-family:inherit}
+textarea{min-height:130px;resize:vertical}
+.check{display:flex;align-items:center;gap:10px;color:#bbb;margin:15px 0}
+.check input{width:auto;margin:0}
+.status{color:#aaa;font-size:13px;margin-top:12px;line-height:1.8}
+.verified-badge{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;margin-right:7px;border-radius:50%;background:#1689ff;color:white;font-family:Arial,sans-serif;font-size:13px;font-weight:900;vertical-align:middle}
+#detailPage{display:none;width:88%;max-width:900px;margin:35px auto;padding:25px;background:#151515;border:1px solid #292929;border-radius:15px}
+.detail-image{display:block;width:100%;max-height:430px;object-fit:cover;border-radius:12px;margin:20px 0}
+.detail-title{font-size:clamp(23px,5vw,36px);line-height:1.7}
+.detail-content{color:#ccc;line-height:2.2;white-space:pre-wrap;overflow-wrap:anywhere}
+.back-button{margin-bottom:20px}
+.image-preview{display:none;width:100%;max-height:240px;object-fit:contain;border-radius:10px;background:#080808;margin:12px 0}
+.file-label{display:block;padding:13px;border:1px dashed #555;border-radius:9px;color:#ddd;text-align:center;cursor:pointer;margin:12px 0}
+.file-label input{display:none}
+.profile-info{background:#101010;border:1px solid #292929;border-radius:10px;padding:15px;margin:15px 0;line-height:2;overflow-wrap:anywhere}
+.profile-info strong{color:white}
+.scammer-id{margin:12px 0;padding:12px;background:#260b0e;border:1px solid #7d1822;border-radius:9px;color:#ff7780;overflow-wrap:anywhere}
+.warning{padding:12px;background:#211719;border:1px solid #693038;border-radius:9px;color:#d9aeb2;font-size:12px;line-height:2;margin:12px 0}
+.engagement{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:20px 0}
+.like-button{background:#292929}
+.like-button.liked{background:#a51020}
+.comments{margin-top:30px;border-top:1px solid #333;padding-top:20px}
+.comment{background:#101010;border:1px solid #292929;border-radius:10px;padding:13px;margin:12px 0}
+.comment-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.comment-name{font-weight:800;color:#fff}
+.comment-date{font-size:11px;color:#777}
+.comment-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;color:#ccc}
+footer{text-align:center;padding:30px;color:#666;border-top:1px solid #222;margin-top:60px}
+@media(max-width:600px){
+header{padding:15px 5%}.logo{font-size:16px}header button{padding:9px 11px;font-size:12px}
+.hero{width:92%;padding:38px 20px}.section{width:92%}nav{padding:12px 4%}
+#detailPage,.panel{width:92%;padding:17px}
 }
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Vazirmatn,sans-serif;
-}
-
-header {
-  background:#101010;
-  border-bottom:1px solid #292929;
-  padding:18px 6%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  position:sticky;
-  top:0;
-  z-index:5;
-}
-
-.header-actions {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-.logo {
-  font-size:22px;
-  font-weight:900;
-  color:var(--red);
-  letter-spacing:1px;
-}
-
-.logo span { color:white; }
-
-button {
-  background:var(--red);
-  color:white;
-  border:0;
-  border-radius:9px;
-  padding:10px 17px;
-  font-family:inherit;
-  font-weight:700;
-  cursor:pointer;
-}
-
-button:disabled {
-  opacity:.5;
-  cursor:not-allowed;
-}
-
-nav {
-  display:flex;
-  gap:10px;
-  overflow-x:auto;
-  padding:15px 6%;
-  background:#101010;
-}
-
-nav button {
-  background:#202020;
-  color:#bbb;
-  white-space:nowrap;
-}
-
-nav button.active {
-  background:var(--red);
-  color:white;
-}
-
-.hero {
-  margin:25px auto;
-  width:88%;
-  padding:55px 25px;
-  border:1px solid #4b1116;
-  border-radius:18px;
-  background:
-    radial-gradient(ellipse at 80% 20%,#641018 0%,transparent 55%),
-    linear-gradient(130deg,#19090b,#090909 70%);
-}
-
-.hero h1 {
-  font-size:clamp(30px,7vw,55px);
-  margin:0 0 10px;
-  font-weight:900;
-}
-
-.hero h1 span { color:var(--red); }
-.hero p { color:#aaa; }
-
-.section {
-  width:88%;
-  margin:35px auto;
-}
-
-.section-title {
-  border-right:4px solid var(--red);
-  padding-right:12px;
-  margin-bottom:20px;
-}
-
-.search-box {
-  position:relative;
-  margin-bottom:22px;
-}
-
-.search-box input {
-  width:100%;
-  margin:0;
-  padding:15px 45px 15px 15px;
-  border:1px solid #333;
-  border-radius:12px;
-  background:#151515;
-  color:white;
-  font-family:inherit;
-  font-size:15px;
-  outline:none;
-  transition:.2s;
-}
-
-.search-box input:focus {
-  border-color:var(--red);
-  box-shadow:0 0 0 2px #ff202e22;
-}
-
-.search-icon {
-  position:absolute;
-  right:15px;
-  top:50%;
-  transform:translateY(-50%);
-  color:var(--red);
-  font-size:19px;
-  pointer-events:none;
-}
-
-.search-hint {
-  color:#777;
-  font-size:12px;
-  margin:9px 5px 0;
-}
-
-.posts {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:17px;
-}
-
-.post {
-  background:var(--panel);
-  border:1px solid #292929;
-  border-radius:13px;
-  overflow:hidden;
-  transition:.2s;
-}
-
-.post:hover {
-  border-color:var(--red);
-  transform:translateY(-3px);
-}
-
-.post-image {
-  display:block;
-  width:100%;
-  height:190px;
-  object-fit:cover;
-  background:#090909;
-  cursor:pointer;
-}
-
-.post-body { padding:18px; }
-
-.category {
-  color:var(--red);
-  font-size:12px;
-  font-weight:800;
-}
-
-.post h3 {
-  margin:12px 0;
-  line-height:1.8;
-}
-
-.post p {
-  color:#aaa;
-  line-height:1.9;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-
-.post small { color:#777; }
-
-.view-count {
-  color:#888 !important;
-  font-size:12px;
-  margin:5px 0 12px;
-}
-
-.post-actions {
-  display:flex;
-  gap:8px;
-  margin-top:15px;
-  flex-wrap:wrap;
-}
-
-.post-actions button {
-  font-size:12px;
-  padding:7px 12px;
-}
-
-.secondary { background:#333; }
-.danger { background:#8d1018; }
-
-.empty {
-  color:#777;
-  text-align:center;
-  padding:35px;
-  background:#121212;
-  border-radius:12px;
-  grid-column:1/-1;
-}
-
-.panel {
-  display:none;
-  width:88%;
-  max-width:650px;
-  margin:30px auto;
-  padding:22px;
-  background:#151515;
-  border:1px solid #3b171a;
-  border-radius:15px;
-}
-
-.panel h2 { color:var(--red); }
-
-input, textarea, select {
-  display:block;
-  width:100%;
-  margin:12px 0;
-  padding:13px;
-  border-radius:9px;
-  border:1px solid #333;
-  background:#090909;
-  color:white;
-  font-family:inherit;
-}
-
-textarea {
-  min-height:130px;
-  resize:vertical;
-}
-
-.check {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  color:#bbb;
-  margin:15px 0;
-}
-
-.check input {
-  width:auto;
-  margin:0;
-}
-
-.status {
-  color:#aaa;
-  font-size:13px;
-  margin-top:12px;
-  line-height:1.8;
-}
-
-.verified-badge {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:19px;
-  height:19px;
-  margin-right:7px;
-  border-radius:50%;
-  background:#1689ff;
-  color:white;
-  font-family:Arial,sans-serif;
-  font-size:13px;
-  font-weight:900;
-  vertical-align:middle;
-  box-shadow:0 0 8px #1689ff55;
-  flex-shrink:0;
-}
-
-#detailPage {
-  display:none;
-  width:88%;
-  max-width:900px;
-  margin:35px auto;
-  padding:25px;
-  background:#151515;
-  border:1px solid #292929;
-  border-radius:15px;
-}
-
-.detail-image {
-  display:block;
-  width:100%;
-  max-height:430px;
-  object-fit:cover;
-  border-radius:12px;
-  margin:20px 0;
-}
-
-.detail-title {
-  font-size:clamp(23px,5vw,36px);
-  line-height:1.7;
-}
-
-.detail-content {
-  color:#ccc;
-  line-height:2.2;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-
-.back-button { margin-bottom:20px; }
-
-.image-preview {
-  display:none;
-  width:100%;
-  max-height:240px;
-  object-fit:contain;
-  border-radius:10px;
-  background:#080808;
-  margin:12px 0;
-}
-
-.file-label {
-  display:block;
-  padding:13px;
-  border:1px dashed #555;
-  border-radius:9px;
-  color:#ddd;
-  text-align:center;
-  cursor:pointer;
-  margin:12px 0;
-}
-
-.file-label input { display:none; }
-
-.profile-info {
-  background:#101010;
-  border:1px solid #292929;
-  border-radius:10px;
-  padding:15px;
-  margin:15px 0;
-  line-height:2;
-  overflow-wrap:anywhere;
-}
-
-.profile-info strong { color:white; }
-
-footer {
-  text-align:center;
-  padding:30px;
-  color:#666;
-  border-top:1px solid #222;
-  margin-top:60px;
-}
-
-@media(max-width:600px) {
-  header { padding:15px 5%; }
-  .logo { font-size:16px; }
-  header button { padding:9px 11px; font-size:12px; }
-  .hero { width:92%; padding:38px 20px; }
-  .section { width:92%; }
-  nav { padding:12px 4%; }
-  #detailPage { width:92%; padding:17px; }
-  .panel { width:92%; }
-}
-
 </style>
 </head>
-
 <body>
 
 <header>
   <div class="logo">IRAN <span>TOM</span> HUB</div>
-
   <div class="header-actions">
     <button id="accountOpen" type="button">حساب کاربری</button>
     <button id="loginOpen" type="button">مدیریت</button>
@@ -415,6 +99,7 @@ footer {
   <button data-category="trends">ترندها</button>
   <button data-category="guides">آموزش</button>
   <button data-category="items">ترفندها</button>
+  <button data-category="scammers">اسکمرها</button>
 </nav>
 
 <section class="hero" id="hero">
@@ -424,17 +109,11 @@ footer {
 
 <section class="section" id="mainSection">
   <h2 class="section-title" id="sectionTitle">آخرین مطالب</h2>
-
   <div class="search-box">
     <span class="search-icon">⌕</span>
-    <input
-      type="search"
-      id="searchInput"
-      placeholder="جست‌وجو در اخبار، آموزش‌ها و ترفندها..."
-      autocomplete="off">
+    <input type="search" id="searchInput" placeholder="جست‌وجو در مطالب..." autocomplete="off">
     <p class="search-hint">عنوان یا بخشی از متن مطلب را جست‌وجو کن.</p>
   </div>
-
   <div class="posts" id="posts">
     <div class="empty">در حال دریافت مطالب...</div>
   </div>
@@ -445,1062 +124,743 @@ footer {
   <div id="detailContent"></div>
 </section>
 
-<!-- پنل حساب کاربران -->
 <section class="panel" id="accountPanel">
   <h2>حساب کاربری</h2>
-
   <div id="accountForms">
     <form id="accountLoginForm">
       <h3>ورود به حساب</h3>
-
-      <input id="accountLoginEmail" type="email"
-        placeholder="ایمیل" autocomplete="email" required>
-
-      <input id="accountLoginPassword" type="password"
-        placeholder="رمز عبور" autocomplete="current-password" required>
-
+      <input id="accountLoginEmail" type="email" placeholder="ایمیل" autocomplete="email" required>
+      <input id="accountLoginPassword" type="password" placeholder="رمز عبور" autocomplete="current-password" required>
       <button type="submit" id="accountLoginButton">ورود</button>
     </form>
-
     <hr style="border-color:#292929;margin:25px 0">
-
     <form id="registerForm">
       <h3>ساخت حساب جدید</h3>
-
-      <input id="registerName" maxlength="40"
-        placeholder="نام نمایشی یا لقب" required>
-
-      <input id="registerEmail" type="email"
-        placeholder="ایمیل" autocomplete="email" required>
-
-      <input id="registerPassword" type="password"
-        placeholder="رمز عبور (حداقل ۶ کاراکتر)"
-        minlength="6" autocomplete="new-password" required>
-
+      <input id="registerName" maxlength="40" placeholder="نام نمایشی یا لقب" required>
+      <input id="registerEmail" type="email" placeholder="ایمیل" autocomplete="email" required>
+      <input id="registerPassword" type="password" placeholder="رمز عبور (حداقل ۶ کاراکتر)" minlength="6" autocomplete="new-password" required>
       <button type="submit" id="registerButton">ثبت‌نام</button>
     </form>
   </div>
-
   <div id="userProfile" style="display:none">
     <h3>پروفایل من</h3>
-
     <div class="profile-info">
       <div>نام نمایشی: <strong id="profileName"></strong></div>
       <div>ایمیل: <strong id="profileEmail"></strong></div>
     </div>
-
     <form id="profileForm">
-      <input id="newProfileName" maxlength="40"
-        placeholder="نام نمایشی جدید" required>
-
-      <button type="submit" id="profileSaveButton">
-        ذخیره تغییرات
-      </button>
+      <input id="newProfileName" maxlength="40" placeholder="نام نمایشی جدید" required>
+      <button type="submit" id="profileSaveButton">ذخیره تغییرات</button>
     </form>
-
-    <button class="secondary" id="userLogout" type="button">
-      خروج از حساب
-    </button>
+    <button class="secondary" id="userLogout" type="button">خروج از حساب</button>
   </div>
-
   <p class="status" id="accountStatus"></p>
 </section>
 
-<!-- پنل ورود مدیر -->
 <section class="panel" id="loginPanel">
   <h2>ورود مدیر</h2>
-
   <form id="loginForm">
     <input id="email" type="email" placeholder="ایمیل مدیر" required>
     <input id="password" type="password" placeholder="رمز عبور" required>
     <button type="submit">ورود</button>
   </form>
-
   <p class="status" id="loginStatus"></p>
 </section>
 
-<!-- پنل مدیریت -->
 <section class="panel" id="adminPanel">
   <h2>پنل مدیریت</h2>
   <p class="status">مدیریت تمام بخش‌های سایت</p>
-
   <form id="postForm">
     <input id="postTitle" placeholder="عنوان مطلب" required>
-
     <select id="postCategory">
       <option value="news">اخبار</option>
       <option value="trends">ترندها</option>
       <option value="guides">آموزش</option>
       <option value="items">ترفندها</option>
+      <option value="scammers">اسکمرها</option>
     </select>
 
-    <textarea id="postContent" placeholder="متن مطلب..." required></textarea>
+    <div id="scammerIdWrap" style="display:none">
+      <input id="scammerId" maxlength="120" placeholder="آیدی عمومی اسکمر (اجباری)">
+      <div class="warning">فقط شناسه عمومی حساب در پلتفرم را وارد کن؛ اطلاعات خصوصی اشخاص را منتشر نکن. گزارش‌ها باید با احتیاط بررسی شوند.</div>
+    </div>
 
+    <textarea id="postContent" placeholder="متن مطلب..." required></textarea>
     <label class="file-label">
       انتخاب عکس از گالری گوشی
       <input id="postFile" type="file" accept="image/*">
     </label>
-
     <img id="imagePreview" class="image-preview" alt="پیش‌نمایش عکس">
-
-    <input id="postImage" type="url"
-      placeholder="یا لینک مستقیم عکس (اختیاری)">
-
+    <input id="postImage" type="url" placeholder="یا لینک مستقیم عکس (اختیاری)">
     <label class="check">
       <input type="checkbox" id="published">
       انتشار عمومی مطلب
     </label>
-
     <button type="submit" id="savePost">انتشار مطلب</button>
-
-    <button type="button" class="secondary" id="cancelEdit"
-      style="display:none">لغو ویرایش</button>
+    <button type="button" class="secondary" id="cancelEdit" style="display:none">لغو ویرایش</button>
   </form>
-
   <p class="status" id="adminStatus"></p>
   <button class="secondary" id="logout" type="button">خروج از حساب مدیر</button>
 </section>
 
 <footer>
-  IRAN TOM HUB © 2026
-  <br>
+  IRAN TOM HUB © 2026<br>
   ساخته‌شده برای جامعه ایران تام
 </footer>
 
 <script type="module">
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
-  getAuth,
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
-  updateProfile,
-  onAuthStateChanged,
-  signOut
+  getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,
+  updateProfile,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
 import {
-  getFirestore,
-  collection,
-  getDocs,
-  addDoc,
-  updateDoc,
-  deleteDoc,
-  doc,
-  setDoc,
-  serverTimestamp,
-  query,
-  where,
-  increment
+  getFirestore,collection,getDocs,addDoc,updateDoc,deleteDoc,
+  doc,setDoc,serverTimestamp,query,where,increment,getDoc
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
 import {
-  getStorage,
-  ref,
-  uploadBytes,
-  getDownloadURL,
-  deleteObject
+  getStorage,ref,uploadBytes,getDownloadURL,deleteObject
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-storage.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyDv3oS9p32FhAncwS6ocnzJ9wL-UECQyeQ",
-  authDomain: "iran-tom-hub.firebaseapp.com",
-  projectId: "iran-tom-hub",
-  storageBucket: "iran-tom-hub.firebasestorage.app",
-  messagingSenderId: "456048130491",
-  appId: "1:456048130491:web:603b9e3674334f7cd86c9e",
-  measurementId: "G-GHCCC946H2"
+const firebaseConfig={
+  apiKey:"AIzaSyDv3oS9p32FhAncwS6ocnzJ9wL-UECQyeQ",
+  authDomain:"iran-tom-hub.firebaseapp.com",
+  projectId:"iran-tom-hub",
+  storageBucket:"iran-tom-hub.firebasestorage.app",
+  messagingSenderId:"456048130491",
+  appId:"1:456048130491:web:603b9e3674334f7cd86c9e",
+  measurementId:"G-GHCCC946H2"
 };
 
-const ADMIN_UID = "6a0L5RtMdiXSoA1p2IbmjUi0BxX2";
+const ADMIN_UID="6a0L5RtMdiXSoA1p2IbmjUi0BxX2";
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const storage=getStorage(app);
+const $=id=>document.getElementById(id);
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const storage = getStorage(app);
+const postsElement=$("posts");
+const loginPanel=$("loginPanel");
+const adminPanel=$("adminPanel");
+const accountPanel=$("accountPanel");
+const accountForms=$("accountForms");
+const userProfile=$("userProfile");
+const mainSection=$("mainSection");
+const detailPage=$("detailPage");
+const detailContent=$("detailContent");
+const searchInput=$("searchInput");
+const fileInput=$("postFile");
+const imagePreview=$("imagePreview");
+const imageURLInput=$("postImage");
 
-const $ = id => document.getElementById(id);
+let currentUser=null;
+let currentCategory="all";
+let editingId=null;
+let editingPost=null;
+let postsCache=[];
+let previousCategory="all";
+const viewedPostIds=new Set();
 
-const postsElement = $("posts");
-const loginPanel = $("loginPanel");
-const adminPanel = $("adminPanel");
-const accountPanel = $("accountPanel");
-const accountForms = $("accountForms");
-const userProfile = $("userProfile");
-const mainSection = $("mainSection");
-const detailPage = $("detailPage");
-const detailContent = $("detailContent");
-const searchInput = $("searchInput");
-
-const fileInput = $("postFile");
-const imagePreview = $("imagePreview");
-const imageURLInput = $("postImage");
-
-let currentUser = null;
-let currentCategory = "all";
-let editingId = null;
-let editingPost = null;
-let postsCache = [];
-let previousCategory = "all";
-
-const viewedPostIds = new Set();
-
-const categoryNames = {
-  news:"اخبار",
-  trends:"ترندها",
-  guides:"آموزش",
-  items:"ترفندها"
+const categoryNames={
+  news:"اخبار",trends:"ترندها",guides:"آموزش",
+  items:"ترفندها",scammers:"اسکمرها"
 };
 
-function normalizeSearch(value) {
-  return String(value || "")
-    .toLowerCase()
-    .replace(/[يى]/g,"ی")
-    .replace(/ك/g,"ک")
-    .replace(/ۀ/g,"ه")
-    .replace(/ة/g,"ه")
-    .replace(/\u200c/g," ")
-    .replace(/\s+/g," ")
-    .trim();
+function normalizeSearch(value){
+  return String(value||"").toLowerCase()
+    .replace(/[يى]/g,"ی").replace(/ك/g,"ک")
+    .replace(/\u200c/g," ").replace(/\s+/g," ").trim();
 }
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
   })[char]);
 }
 
-function validImageURL(value) {
-  if (!value) return true;
-
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" || url.protocol === "http:";
-  } catch {
-    return false;
-  }
+function validImageURL(value){
+  if(!value)return true;
+  try{
+    const url=new URL(value);
+    return url.protocol==="https:"||url.protocol==="http:";
+  }catch{return false;}
 }
 
-function verifiedBadge(post) {
-  return post.published
-    ? '<span class="verified-badge" title="مطلب منتشرشده">✓</span>'
-    : "";
+function verifiedBadge(post){
+  return post.published?'<span class="verified-badge">✓</span>':"";
 }
 
-function status(element,message) {
-  element.textContent = message;
+function status(element,message){element.textContent=message;}
+function isAdmin(){return currentUser?.uid===ADMIN_UID;}
+
+function showMain(){
+  detailPage.style.display="none";
+  mainSection.style.display="block";
+  $("hero").style.display="block";
 }
 
-function isAdmin() {
-  return currentUser?.uid === ADMIN_UID;
-}
-
-function showMain() {
-  detailPage.style.display = "none";
-  mainSection.style.display = "block";
-  $("hero").style.display = "block";
-}
-
-function closeAccountPanels() {
-  accountPanel.style.display = "none";
-  loginPanel.style.display = "none";
-}
-
-function showImagePreview(url) {
-  if (!url) {
-    imagePreview.style.display = "none";
+function showImagePreview(url){
+  if(!url){
+    imagePreview.style.display="none";
     imagePreview.removeAttribute("src");
     return;
   }
-
-  imagePreview.src = url;
-  imagePreview.style.display = "block";
+  imagePreview.src=url;
+  imagePreview.style.display="block";
 }
 
-function showAccountPanel() {
-  loginPanel.style.display = "none";
-  accountPanel.style.display = "block";
+function renderUserProfile(){
+  if(!currentUser||isAdmin())return;
+  $("profileName").textContent=currentUser.displayName||"بدون نام";
+  $("profileEmail").textContent=currentUser.email||"";
+  $("newProfileName").value=currentUser.displayName||"";
+}
 
-  if (currentUser && !isAdmin()) {
-    accountForms.style.display = "none";
-    userProfile.style.display = "block";
+function showAccountPanel(){
+  loginPanel.style.display="none";
+  accountPanel.style.display="block";
+  if(currentUser&&!isAdmin()){
+    accountForms.style.display="none";
+    userProfile.style.display="block";
     renderUserProfile();
-  } else {
-    accountForms.style.display = "block";
-    userProfile.style.display = "none";
+  }else{
+    accountForms.style.display="block";
+    userProfile.style.display="none";
   }
-
-  accountPanel.scrollIntoView({
-    behavior:"smooth",
-    block:"center"
-  });
+  accountPanel.scrollIntoView({behavior:"smooth",block:"center"});
 }
 
-function renderUserProfile() {
-  if (!currentUser || isAdmin()) return;
-
-  $("profileName").textContent =
-    currentUser.displayName || "بدون نام";
-
-  $("profileEmail").textContent =
-    currentUser.email || "";
-
-  $("newProfileName").value =
-    currentUser.displayName || "";
-}
-
-/* دکمه‌های بالای سایت */
 $("accountOpen").addEventListener("click",showAccountPanel);
-
-$("loginOpen").addEventListener("click",() => {
-  accountPanel.style.display = "none";
-
-  const visible = loginPanel.style.display === "block";
-  loginPanel.style.display = visible ? "none" : "block";
-
-  if (!visible) {
-    loginPanel.scrollIntoView({
-      behavior:"smooth",
-      block:"center"
-    });
-  }
+$("loginOpen").addEventListener("click",()=>{
+  accountPanel.style.display="none";
+  const visible=loginPanel.style.display==="block";
+  loginPanel.style.display=visible?"none":"block";
+  if(!visible)loginPanel.scrollIntoView({behavior:"smooth",block:"center"});
 });
 
-/* ثبت‌نام کاربر */
-$("registerForm").addEventListener("submit",async event => {
+$("registerForm").addEventListener("submit",async event=>{
   event.preventDefault();
-
-  const name = $("registerName").value.trim();
-  const email = $("registerEmail").value.trim();
-  const password = $("registerPassword").value;
-  const message = $("accountStatus");
-  const button = $("registerButton");
-
-  if (!name || name.length > 40) {
-    status(message,"نام نمایشی باید بین ۱ تا ۴۰ کاراکتر باشد.");
-    return;
-  }
-
-  if (password.length < 6) {
-    status(message,"رمز عبور باید حداقل ۶ کاراکتر باشد.");
-    return;
-  }
-
-  button.disabled = true;
+  const name=$("registerName").value.trim();
+  const email=$("registerEmail").value.trim();
+  const password=$("registerPassword").value;
+  const message=$("accountStatus");
+  const button=$("registerButton");
+  if(!name||name.length>40){status(message,"نام باید بین ۱ تا ۴۰ کاراکتر باشد.");return;}
+  if(password.length<6){status(message,"رمز عبور باید حداقل ۶ کاراکتر باشد.");return;}
+  button.disabled=true;
   status(message,"در حال ساخت حساب...");
-
-  try {
-    const result = await createUserWithEmailAndPassword(
-      auth,email,password
-    );
-
-    await updateProfile(result.user,{
-      displayName:name
-    });
-
+  try{
+    const result=await createUserWithEmailAndPassword(auth,email,password);
+    await updateProfile(result.user,{displayName:name});
     await setDoc(doc(db,"users",result.user.uid),{
-      displayName:name,
-      email:result.user.email,
-      createdAt:serverTimestamp()
+      displayName:name,email:result.user.email,createdAt:serverTimestamp()
     });
-
     await result.user.reload();
-    currentUser = auth.currentUser;
-
+    currentUser=auth.currentUser;
     renderUserProfile();
-    accountForms.style.display = "none";
-    userProfile.style.display = "block";
-
-    status(message,"حساب کاربری با موفقیت ساخته شد.");
-
-  } catch(error) {
-    console.error("REGISTER ERROR:",error);
-
-    const messages = {
+    accountForms.style.display="none";
+    userProfile.style.display="block";
+    status(message,"حساب کاربری ساخته شد.");
+  }catch(error){
+    console.error(error);
+    const messages={
       "auth/email-already-in-use":"این ایمیل قبلاً ثبت شده است.",
       "auth/invalid-email":"ایمیل معتبر نیست.",
       "auth/weak-password":"رمز عبور ضعیف است.",
       "auth/network-request-failed":"اتصال اینترنت را بررسی کن."
     };
-
-    status(message,messages[error.code] || "خطا در ثبت‌نام: " + error.code);
-
-  } finally {
-    button.disabled = false;
-  }
+    status(message,messages[error.code]||"خطای ثبت‌نام: "+error.code);
+  }finally{button.disabled=false;}
 });
 
-/* ورود کاربر عادی */
-$("accountLoginForm").addEventListener("submit",async event => {
+$("accountLoginForm").addEventListener("submit",async event=>{
   event.preventDefault();
-
-  const email = $("accountLoginEmail").value.trim();
-  const password = $("accountLoginPassword").value;
-  const button = $("accountLoginButton");
-  const message = $("accountStatus");
-
-  button.disabled = true;
+  const button=$("accountLoginButton");
+  const message=$("accountStatus");
+  button.disabled=true;
   status(message,"در حال ورود...");
-
-  try {
-    const result = await signInWithEmailAndPassword(
-      auth,email,password
+  try{
+    const result=await signInWithEmailAndPassword(
+      auth,$("accountLoginEmail").value.trim(),$("accountLoginPassword").value
     );
-
-    if (result.user.uid === ADMIN_UID) {
+    if(result.user.uid===ADMIN_UID){
       status(message,"این حساب مدیر است. از بخش مدیریت وارد شو.");
       await signOut(auth);
       return;
     }
-
-    accountForms.style.display = "none";
-    userProfile.style.display = "block";
-
+    accountForms.style.display="none";
+    userProfile.style.display="block";
     status(message,"ورود موفق بود.");
-
-  } catch(error) {
-    console.error("ACCOUNT LOGIN ERROR:",error);
-
-    const messages = {
+  }catch(error){
+    const messages={
       "auth/invalid-credential":"ایمیل یا رمز عبور اشتباه است.",
       "auth/invalid-email":"ایمیل معتبر نیست.",
-      "auth/too-many-requests":"تعداد تلاش‌ها زیاد است. بعداً دوباره امتحان کن.",
+      "auth/too-many-requests":"تعداد تلاش‌ها زیاد است. بعداً امتحان کن.",
       "auth/network-request-failed":"اتصال اینترنت را بررسی کن."
     };
-
-    status(message,messages[error.code] || "خطای ورود: " + error.code);
-
-  } finally {
-    button.disabled = false;
-  }
+    status(message,messages[error.code]||"خطای ورود: "+error.code);
+  }finally{button.disabled=false;}
 });
 
-/* ویرایش پروفایل */
-$("profileForm").addEventListener("submit",async event => {
+$("profileForm").addEventListener("submit",async event=>{
   event.preventDefault();
-
-  if (!currentUser || isAdmin()) return;
-
-  const name = $("newProfileName").value.trim();
-  const button = $("profileSaveButton");
-  const message = $("accountStatus");
-
-  if (!name || name.length > 40) {
-    status(message,"نام باید بین ۱ تا ۴۰ کاراکتر باشد.");
-    return;
-  }
-
-  button.disabled = true;
-  status(message,"در حال ذخیره...");
-
-  try {
-    await updateProfile(currentUser,{
-      displayName:name
-    });
-
+  if(!currentUser||isAdmin())return;
+  const name=$("newProfileName").value.trim();
+  const button=$("profileSaveButton");
+  const message=$("accountStatus");
+  if(!name||name.length>40){status(message,"نام باید بین ۱ تا ۴۰ کاراکتر باشد.");return;}
+  button.disabled=true;
+  try{
+    await updateProfile(currentUser,{displayName:name});
     await setDoc(doc(db,"users",currentUser.uid),{
-      displayName:name,
-      email:currentUser.email,
-      updatedAt:serverTimestamp()
+      displayName:name,email:currentUser.email,updatedAt:serverTimestamp()
     },{merge:true});
-
     await currentUser.reload();
-    currentUser = auth.currentUser;
-
+    currentUser=auth.currentUser;
     renderUserProfile();
-    status(message,"نام نمایشی با موفقیت تغییر کرد.");
-
-  } catch(error) {
-    console.error("PROFILE ERROR:",error);
-    status(message,"خطا در ذخیره پروفایل: " + error.code);
-
-  } finally {
-    button.disabled = false;
-  }
+    status(message,"نام نمایشی تغییر کرد.");
+  }catch(error){status(message,"خطا در ذخیره پروفایل: "+error.code);}
+  finally{button.disabled=false;}
 });
 
-/* خروج کاربر عادی */
-$("userLogout").addEventListener("click",async () => {
-  try {
-    await signOut(auth);
-    status($("accountStatus"),"از حساب خارج شدی.");
-  } catch(error) {
-    status($("accountStatus"),"خروج ناموفق بود.");
-  }
+$("userLogout").addEventListener("click",async()=>{
+  try{await signOut(auth);status($("accountStatus"),"از حساب خارج شدی.");}
+  catch{status($("accountStatus"),"خروج ناموفق بود.");}
 });
 
-/* پیش‌نمایش عکس */
-fileInput.addEventListener("change",() => {
-  const file = fileInput.files[0];
+$("postCategory").addEventListener("change",()=>{
+  $("scammerIdWrap").style.display=
+    $("postCategory").value==="scammers"?"block":"none";
+});
 
-  if (!file) {
-    showImagePreview(imageURLInput.value.trim());
-    return;
-  }
-
-  if (!file.type.startsWith("image/")) {
+fileInput.addEventListener("change",()=>{
+  const file=fileInput.files[0];
+  if(!file){showImagePreview(imageURLInput.value.trim());return;}
+  if(!file.type.startsWith("image/")){
     status($("adminStatus"),"فقط فایل تصویری انتخاب کن.");
-    fileInput.value = "";
-    return;
+    fileInput.value="";return;
   }
-
-  if (file.size > 10 * 1024 * 1024) {
+  if(file.size>10*1024*1024){
     status($("adminStatus"),"حجم عکس باید کمتر از ۱۰ مگابایت باشد.");
-    fileInput.value = "";
-    return;
+    fileInput.value="";return;
   }
-
   showImagePreview(URL.createObjectURL(file));
 });
 
-imageURLInput.addEventListener("input",() => {
-  if (!fileInput.files[0]) {
-    showImagePreview(imageURLInput.value.trim());
-  }
+imageURLInput.addEventListener("input",()=>{
+  if(!fileInput.files[0])showImagePreview(imageURLInput.value.trim());
 });
 
-/* دریافت مطالب */
-async function loadPosts() {
-  postsElement.innerHTML =
-    '<div class="empty">در حال دریافت مطالب...</div>';
-
-  try {
+async function loadPosts(){
+  postsElement.innerHTML='<div class="empty">در حال دریافت مطالب...</div>';
+  try{
     let result;
-
-    if (isAdmin()) {
-      result = await getDocs(collection(db,"posts"));
-    } else {
-      const publicQuery = query(
-        collection(db,"posts"),
-        where("published","==",true)
-      );
-
-      result = await getDocs(publicQuery);
-    }
-
-    postsCache = result.docs.map(item => ({
-      id:item.id,
-      ...item.data()
-    }));
-
-    postsCache.sort((a,b) => {
-      const aTime = a.createdAt?.seconds || 0;
-      const bTime = b.createdAt?.seconds || 0;
-      return bTime - aTime;
-    });
-
+    if(isAdmin())result=await getDocs(collection(db,"posts"));
+    else result=await getDocs(query(collection(db,"posts"),where("published","==",true)));
+    postsCache=result.docs.map(item=>({id:item.id,...item.data()}));
+    postsCache.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
     renderPosts();
-
-  } catch(error) {
-    console.error("LOAD ERROR:",error);
-
-    postsElement.innerHTML =
-      '<div class="empty">دریافت مطالب ناموفق بود. اتصال یا قوانین Firestore را بررسی کن.</div>';
+  }catch(error){
+    console.error(error);
+    postsElement.innerHTML='<div class="empty">دریافت مطالب ناموفق بود. قوانین Firestore را بررسی کن.</div>';
   }
 }
 
-/* شمارنده بازدید */
-async function registerPostView(postId) {
-  const post = postsCache.find(item => item.id === postId);
-
-  if (!post || !post.published) return;
-  if (viewedPostIds.has(postId)) return;
-
+async function registerPostView(postId){
+  const post=postsCache.find(item=>item.id===postId);
+  if(!post||!post.published||viewedPostIds.has(postId))return;
   viewedPostIds.add(postId);
-
-  try {
-    await updateDoc(doc(db,"posts",postId),{
-      viewCount:increment(1)
-    });
-
-    post.viewCount = (Number(post.viewCount) || 0) + 1;
-
-    const countElement = $("detailViews");
-
-    if (countElement) {
-      countElement.textContent =
-        "بازدید: " + post.viewCount.toLocaleString("fa-IR");
-    }
-
+  try{
+    await updateDoc(doc(db,"posts",postId),{viewCount:increment(1)});
+    post.viewCount=(Number(post.viewCount)||0)+1;
+    const countElement=$("detailViews");
+    if(countElement)countElement.textContent="بازدید: "+post.viewCount.toLocaleString("fa-IR");
     renderPosts();
-
-  } catch(error) {
+  }catch(error){
     viewedPostIds.delete(postId);
     console.error("VIEW COUNT ERROR:",error);
   }
 }
 
-/* نمایش کارت مطالب */
-function renderPosts() {
-  const searchTerm = normalizeSearch(searchInput.value);
-
-  const visiblePosts = postsCache.filter(post => {
-    const categoryMatches =
-      currentCategory === "all" ||
-      post.category === currentCategory;
-
-    const searchableText = normalizeSearch(
-      (post.title || "") + " " + (post.content || "")
+function renderPosts(){
+  const searchTerm=normalizeSearch(searchInput.value);
+  const visiblePosts=postsCache.filter(post=>{
+    const categoryMatches=currentCategory==="all"||post.category===currentCategory;
+    const searchableText=normalizeSearch(
+      (post.title||"")+" "+(post.content||"")+" "+(post.scammerId||"")
     );
-
-    const searchMatches =
-      !searchTerm || searchableText.includes(searchTerm);
-
-    return categoryMatches &&
-      searchMatches &&
-      (post.published || isAdmin());
+    return categoryMatches&&(!searchTerm||searchableText.includes(searchTerm))&&(post.published||isAdmin());
   });
 
-  if (!visiblePosts.length) {
-    postsElement.innerHTML =
-      `<div class="empty">${
-        searchTerm
-          ? "مطلبی با این عبارت پیدا نشد."
-          : "هنوز مطلبی منتشر نشده است."
-      }</div>`;
-
+  if(!visiblePosts.length){
+    postsElement.innerHTML=`<div class="empty">${searchTerm?"مطلبی پیدا نشد.":"هنوز مطلبی منتشر نشده است."}</div>`;
     return;
   }
 
-  postsElement.innerHTML = visiblePosts.map(post => {
-    const imageURL = post.imageURL || "";
-
+  postsElement.innerHTML=visiblePosts.map(post=>{
+    const imageURL=post.imageURL||"";
     return `
-      <article class="post">
-
-        ${validImageURL(imageURL) && imageURL ? `
-          <img
-            class="post-image"
-            src="${escapeHTML(imageURL)}"
-            alt="${escapeHTML(post.title)}"
-            data-open="${escapeHTML(post.id)}"
-            loading="lazy">
-        ` : ""}
-
-        <div class="post-body">
-
-          <span class="category">
-            ${escapeHTML(categoryNames[post.category] || "مطالب")}
-          </span>
-
-          <h3>
-            ${escapeHTML(post.title)}
-            ${verifiedBadge(post)}
-          </h3>
-
-          <p class="view-count">
-            بازدید: ${(Number(post.viewCount) || 0).toLocaleString("fa-IR")}
-          </p>
-
-          <p>${escapeHTML(post.content || "").slice(0,180)}${(post.content || "").length > 180 ? "..." : ""}</p>
-
-          <button class="secondary" data-open="${escapeHTML(post.id)}">
-            مشاهده مطلب
-          </button>
-
-          ${isAdmin() ? `
-            <div class="post-actions">
-              <button class="secondary" data-edit="${escapeHTML(post.id)}">ویرایش</button>
-              <button class="danger" data-delete="${escapeHTML(post.id)}">حذف</button>
-            </div>
-          ` : ""}
-
-        </div>
-      </article>
-    `;
+    <article class="post">
+      ${validImageURL(imageURL)&&imageURL?`<img class="post-image" src="${escapeHTML(imageURL)}" alt="${escapeHTML(post.title)}" data-open="${escapeHTML(post.id)}" loading="lazy">`:""}
+      <div class="post-body">
+        <span class="category">${escapeHTML(categoryNames[post.category]||"مطالب")}</span>
+        <h3>${escapeHTML(post.title)} ${verifiedBadge(post)}</h3>
+        ${post.category==="scammers"&&post.scammerId?`<div class="scammer-id">آیدی اسکمر: ${escapeHTML(post.scammerId)}</div>`:""}
+        <p class="view-count">بازدید: ${(Number(post.viewCount)||0).toLocaleString("fa-IR")}</p>
+        <p>${escapeHTML(post.content||"").slice(0,180)}${(post.content||"").length>180?"...":""}</p>
+        <button class="secondary" data-open="${escapeHTML(post.id)}">مشاهده مطلب</button>
+        ${isAdmin()?`<div class="post-actions">
+          <button class="secondary" data-edit="${escapeHTML(post.id)}">ویرایش</button>
+          <button class="danger" data-delete="${escapeHTML(post.id)}">حذف</button>
+        </div>`:""}
+      </div>
+    </article>`;
   }).join("");
 }
-
 searchInput.addEventListener("input",renderPosts);
 
-/* باز کردن مطلب */
-function openPost(postId) {
-  const post = postsCache.find(item => item.id === postId);
+async function loadEngagement(postId){
+  const likesRef=collection(db,"posts",postId,"likes");
+  const commentsRef=collection(db,"posts",postId,"comments");
+  try{
+    const [likesSnap,commentsSnap]=await Promise.all([
+      getDocs(likesRef),getDocs(commentsRef)
+    ]);
+    const liked=currentUser?likesSnap.docs.some(item=>item.id===currentUser.uid):false;
+    const likeButton=$("likeButton");
+    if(likeButton){
+      likeButton.textContent=(liked?"❤️":"🤍")+" لایک ("+likesSnap.size+")";
+      likeButton.classList.toggle("liked",liked);
+    }
+    const count=$("commentCount");
+    if(count)count.textContent="نظرات ("+commentsSnap.size+")";
+    const comments=commentsSnap.docs.map(item=>({id:item.id,...item.data()}));
+    comments.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    const list=$("commentList");
+    if(!list)return;
+    if(!comments.length){
+      list.innerHTML='<p class="status">هنوز نظری ثبت نشده است.</p>';
+      return;
+    }
+    list.innerHTML=comments.map(comment=>`
+      <div class="comment">
+        <div class="comment-head">
+          <span class="comment-name">${escapeHTML(comment.name||"کاربر")}</span>
+          <span class="comment-date">${comment.createdAt?.toDate?comment.createdAt.toDate().toLocaleDateString("fa-IR"):""}</span>
+        </div>
+        <div class="comment-text">${escapeHTML(comment.text||"")}</div>
+        ${currentUser&&(currentUser.uid===comment.uid||isAdmin())?
+          `<div class="post-actions"><button class="danger" data-delete-comment="${escapeHTML(comment.id)}">حذف کامنت</button></div>`:""}
+      </div>`).join("");
+  }catch(error){
+    console.error("ENGAGEMENT LOAD ERROR:",error);
+    const list=$("commentList");
+    if(list)list.innerHTML='<p class="status">دریافت لایک‌ها یا نظرات ناموفق بود. قوانین Firestore را بررسی کن.</p>';
+  }
+}
 
-  if (!post) return;
-  if (!post.published && !isAdmin()) return;
+async function toggleLike(postId){
+  if(!currentUser){
+    alert("برای لایک کردن ابتدا وارد حساب کاربری شو.");
+    showAccountPanel();return;
+  }
+  const likeRef=doc(db,"posts",postId,"likes",currentUser.uid);
+  const button=$("likeButton");
+  if(button)button.disabled=true;
+  try{
+    const existing=await getDoc(likeRef);
+    if(existing.exists())await deleteDoc(likeRef);
+    else await setDoc(likeRef,{uid:currentUser.uid,createdAt:serverTimestamp()});
+    await loadEngagement(postId);
+  }catch(error){
+    console.error(error);
+    alert("ثبت لایک ناموفق بود. قوانین Firestore را بررسی کن.");
+  }finally{if(button)button.disabled=false;}
+}
 
-  previousCategory = currentCategory;
+async function submitComment(postId){
+  if(!currentUser){
+    alert("برای کامنت گذاشتن ابتدا وارد حساب کاربری شو.");
+    showAccountPanel();return;
+  }
+  const input=$("commentInput");
+  const button=$("commentSubmit");
+  const text=input.value.trim();
+  if(!text){status($("commentStatus"),"متن کامنت را وارد کن.");return;}
+  if(text.length>1000){status($("commentStatus"),"کامنت حداکثر ۱۰۰۰ کاراکتر باشد.");return;}
+  button.disabled=true;
+  try{
+    await addDoc(collection(db,"posts",postId,"comments"),{
+      uid:currentUser.uid,
+      name:currentUser.displayName||"کاربر",
+      text,
+      createdAt:serverTimestamp()
+    });
+    input.value="";
+    status($("commentStatus"),"کامنت ثبت شد.");
+    await loadEngagement(postId);
+  }catch(error){
+    console.error(error);
+    status($("commentStatus"),"ثبت کامنت ناموفق بود: "+error.code);
+  }finally{button.disabled=false;}
+}
 
-  $("hero").style.display = "none";
-  mainSection.style.display = "none";
-  detailPage.style.display = "block";
+async function deleteComment(postId,commentId){
+  if(!currentUser)return;
+  if(!confirm("این کامنت حذف شود؟"))return;
+  try{
+    await deleteDoc(doc(db,"posts",postId,"comments",commentId));
+    await loadEngagement(postId);
+  }catch(error){
+    console.error(error);
+    alert("حذف کامنت ناموفق بود.");
+  }
+}
 
-  const imageURL = post.imageURL || "";
+function openPost(postId){
+  const post=postsCache.find(item=>item.id===postId);
+  if(!post||(!post.published&&!isAdmin()))return;
+  previousCategory=currentCategory;
+  $("hero").style.display="none";
+  mainSection.style.display="none";
+  detailPage.style.display="block";
+  const imageURL=post.imageURL||"";
 
-  detailContent.innerHTML = `
-    <span class="category">
-      ${escapeHTML(categoryNames[post.category] || "مطالب")}
-    </span>
-
-    <h1 class="detail-title">
-      ${escapeHTML(post.title)}
-      ${verifiedBadge(post)}
-    </h1>
-
-    <p id="detailViews" class="view-count">
-      بازدید: ${(Number(post.viewCount) || 0).toLocaleString("fa-IR")}
-    </p>
-
-    ${validImageURL(imageURL) && imageURL ? `
-      <img class="detail-image"
-        src="${escapeHTML(imageURL)}"
-        alt="${escapeHTML(post.title)}">
-    ` : ""}
-
-    <div class="detail-content">
-      ${escapeHTML(post.content || "")}
+  detailContent.innerHTML=`
+    <span class="category">${escapeHTML(categoryNames[post.category]||"مطالب")}</span>
+    <h1 class="detail-title">${escapeHTML(post.title)} ${verifiedBadge(post)}</h1>
+    <p id="detailViews" class="view-count">بازدید: ${(Number(post.viewCount)||0).toLocaleString("fa-IR")}</p>
+    ${post.category==="scammers"?`
+      <div class="warning">این بخش برای هشدار درباره گزارش‌های ادعایی است. پیش از نتیجه‌گیری، شواهد را بررسی کن و از انتشار اطلاعات خصوصی خودداری کن.</div>
+      ${post.scammerId?`<div class="scammer-id"><strong>آیدی اسکمر:</strong> ${escapeHTML(post.scammerId)}</div>`:""}
+    `:""}
+    ${validImageURL(imageURL)&&imageURL?`<img class="detail-image" src="${escapeHTML(imageURL)}" alt="${escapeHTML(post.title)}">`:""}
+    <div class="detail-content">${escapeHTML(post.content||"")}</div>
+    <div class="engagement">
+      <button id="likeButton" class="like-button">🤍 لایک</button>
+      <strong id="commentCount">نظرات</strong>
     </div>
-
-    ${isAdmin() ? `
-      <div class="post-actions">
-        <button class="secondary" data-edit="${escapeHTML(post.id)}">ویرایش</button>
-        <button class="danger" data-delete="${escapeHTML(post.id)}">حذف</button>
-      </div>
-    ` : ""}
+    ${isAdmin()?`<div class="post-actions">
+      <button class="secondary" data-edit="${escapeHTML(post.id)}">ویرایش</button>
+      <button class="danger" data-delete="${escapeHTML(post.id)}">حذف</button>
+    </div>`:""}
+    <section class="comments">
+      <h3>💬 نظرات کاربران</h3>
+      <div id="commentList"><p class="status">در حال دریافت نظرات...</p></div>
+      <form id="commentForm">
+        <textarea id="commentInput" maxlength="1000" placeholder="${currentUser?"نظر خود را بنویس...":"برای ثبت نظر وارد حساب کاربری شو."}" required></textarea>
+        <button id="commentSubmit" type="submit">ثبت کامنت</button>
+        <p class="status" id="commentStatus"></p>
+      </form>
+    </section>
   `;
 
-  window.scrollTo({top:0,behavior:"smooth"});
+  $("likeButton").addEventListener("click",()=>toggleLike(postId));
+  $("commentForm").addEventListener("submit",event=>{
+    event.preventDefault();submitComment(postId);
+  });
+  detailContent.addEventListener("click",async event=>{
+    const target=event.target.closest("[data-delete-comment]");
+    if(target)await deleteComment(postId,target.dataset.deleteComment);
+  });
 
+  loadEngagement(postId);
+  window.scrollTo({top:0,behavior:"smooth"});
   registerPostView(postId);
 }
 
-function closeDetail() {
+function closeDetail(){
   showMain();
-
-  currentCategory = previousCategory;
-
-  document.querySelectorAll("nav button").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.category === currentCategory
-    );
+  currentCategory=previousCategory;
+  document.querySelectorAll("nav button").forEach(button=>{
+    button.classList.toggle("active",button.dataset.category===currentCategory);
   });
-
-  $("sectionTitle").textContent =
-    currentCategory === "all"
-      ? "آخرین مطالب"
-      : categoryNames[currentCategory];
-
+  $("sectionTitle").textContent=currentCategory==="all"?"آخرین مطالب":categoryNames[currentCategory];
   renderPosts();
   window.scrollTo({top:0,behavior:"smooth"});
 }
-
 $("backButton").addEventListener("click",closeDetail);
 
-/* ورود مدیر */
-$("loginForm").addEventListener("submit",async event => {
+$("loginForm").addEventListener("submit",async event=>{
   event.preventDefault();
-
-  const email = $("email").value.trim();
-  const password = $("password").value;
-  const message = $("loginStatus");
-
+  const message=$("loginStatus");
   status(message,"در حال ورود...");
-
-  try {
-    const result = await signInWithEmailAndPassword(
-      auth,email,password
-    );
-
-    if (result.user.uid !== ADMIN_UID) {
+  try{
+    const result=await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+    if(result.user.uid!==ADMIN_UID){
       await signOut(auth);
       status(message,"این حساب اجازه مدیریت ندارد.");
       return;
     }
-
     status(message,"ورود موفق بود.");
-
-  } catch(error) {
-    console.error("ADMIN LOGIN ERROR:",error);
-    status(message,"خطای ورود: " + error.code);
-  }
+  }catch(error){status(message,"خطای ورود: "+error.code);}
 });
 
-/* وضعیت ورود */
-onAuthStateChanged(auth,async user => {
-  currentUser = user;
-
-  const admin = isAdmin();
-
-  adminPanel.style.display = admin ? "block" : "none";
-  $("loginOpen").style.display = admin ? "none" : "block";
-
-  if (admin) {
-    loginPanel.style.display = "none";
-    accountPanel.style.display = "none";
-  } else {
-    loginPanel.style.display = "none";
-
-    if (user) {
-      accountForms.style.display = "none";
-      userProfile.style.display = "block";
+onAuthStateChanged(auth,async user=>{
+  currentUser=user;
+  const admin=isAdmin();
+  adminPanel.style.display=admin?"block":"none";
+  $("loginOpen").style.display=admin?"none":"block";
+  if(admin){
+    loginPanel.style.display="none";
+    accountPanel.style.display="none";
+  }else{
+    loginPanel.style.display="none";
+    if(user){
+      accountForms.style.display="none";
+      userProfile.style.display="block";
       renderUserProfile();
-    } else {
-      accountForms.style.display = "block";
-      userProfile.style.display = "none";
+    }else{
+      accountForms.style.display="block";
+      userProfile.style.display="none";
     }
   }
-
   await loadPosts();
 });
 
-/* آپلود عکس */
-async function uploadImage(file) {
-  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const path = "posts/" + Date.now() + "_" + safeName;
-  const imageRef = ref(storage,path);
-
-  await uploadBytes(imageRef,file,{
-    contentType:file.type
-  });
-
-  const downloadURL = await getDownloadURL(imageRef);
-
-  return {
-    imageURL:downloadURL,
-    imagePath:path
-  };
+async function uploadImage(file){
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path="posts/"+Date.now()+"_"+safeName;
+  const imageRef=ref(storage,path);
+  await uploadBytes(imageRef,file,{contentType:file.type});
+  return {imageURL:await getDownloadURL(imageRef),imagePath:path};
 }
 
-async function removeStoredImage(path) {
-  if (!path) return;
-
-  try {
-    await deleteObject(ref(storage,path));
-  } catch(error) {
-    console.warn("IMAGE DELETE WARNING:",error);
-  }
+async function removeStoredImage(path){
+  if(!path)return;
+  try{await deleteObject(ref(storage,path));}
+  catch(error){console.warn("IMAGE DELETE WARNING:",error);}
 }
 
-function resetPostForm() {
+function resetPostForm(){
   $("postForm").reset();
-
-  fileInput.value = "";
-  imageURLInput.value = "";
-
+  fileInput.value="";
+  imageURLInput.value="";
+  $("scammerId").value="";
+  $("scammerIdWrap").style.display="none";
   showImagePreview("");
-
-  editingId = null;
-  editingPost = null;
-
-  $("savePost").textContent = "انتشار مطلب";
-  $("cancelEdit").style.display = "none";
+  editingId=null;
+  editingPost=null;
+  $("savePost").textContent="انتشار مطلب";
+  $("cancelEdit").style.display="none";
 }
 
-/* ثبت یا ویرایش مطلب */
-$("postForm").addEventListener("submit",async event => {
+$("postForm").addEventListener("submit",async event=>{
   event.preventDefault();
+  if(!isAdmin())return;
+  const title=$("postTitle").value.trim();
+  const category=$("postCategory").value;
+  const content=$("postContent").value.trim();
+  const published=$("published").checked;
+  const selectedFile=fileInput.files[0];
+  const manualURL=imageURLInput.value.trim();
+  const scammerId=$("scammerId").value.trim();
+  const message=$("adminStatus");
+  const saveButton=$("savePost");
 
-  if (!isAdmin()) return;
+  if(!title||!content){status(message,"عنوان و متن الزامی است.");return;}
+  if(category==="scammers"&&!scammerId){status(message,"آیدی اسکمر را وارد کن.");return;}
+  if(category==="scammers"&&scammerId.length>120){status(message,"آیدی بیش از حد طولانی است.");return;}
+  if(!selectedFile&&!validImageURL(manualURL)){status(message,"لینک عکس معتبر نیست.");return;}
 
-  const title = $("postTitle").value.trim();
-  const category = $("postCategory").value;
-  const content = $("postContent").value.trim();
-  const published = $("published").checked;
-  const selectedFile = fileInput.files[0];
-  const manualURL = imageURLInput.value.trim();
-  const message = $("adminStatus");
-  const saveButton = $("savePost");
-
-  if (!title || !content) {
-    status(message,"عنوان و متن مطلب الزامی است.");
-    return;
-  }
-
-  if (!selectedFile && !validImageURL(manualURL)) {
-    status(message,"لینک عکس معتبر نیست.");
-    return;
-  }
-
-  saveButton.disabled = true;
-
-  try {
+  saveButton.disabled=true;
+  try{
     status(message,"در حال آماده‌سازی مطلب...");
-
-    let imageURL = manualURL;
-    let imagePath = editingPost?.imagePath || "";
-
-    if (!selectedFile && !imageURL && editingPost?.imageURL) {
-      imageURL = editingPost.imageURL;
-    }
-
-    if (selectedFile) {
+    let imageURL=manualURL;
+    let imagePath=editingPost?.imagePath||"";
+    if(!selectedFile&&!imageURL&&editingPost?.imageURL)imageURL=editingPost.imageURL;
+    if(selectedFile){
       status(message,"در حال آپلود عکس...");
-
-      const uploaded = await uploadImage(selectedFile);
-      imageURL = uploaded.imageURL;
-      imagePath = uploaded.imagePath;
+      const uploaded=await uploadImage(selectedFile);
+      imageURL=uploaded.imageURL;
+      imagePath=uploaded.imagePath;
     }
-
-    const data = {
-      title,
-      category,
-      content,
-      imageURL,
-      imagePath,
-      published
-    };
-
-    if (editingId) {
+    const data={title,category,content,imageURL,imagePath,published,scammerId:category==="scammers"?scammerId:""};
+    if(editingId){
       await updateDoc(doc(db,"posts",editingId),data);
-
-      if (
-        selectedFile &&
-        editingPost?.imagePath &&
-        editingPost.imagePath !== imagePath
-      ) {
+      if(selectedFile&&editingPost?.imagePath&&editingPost.imagePath!==imagePath){
         await removeStoredImage(editingPost.imagePath);
       }
-
-    } else {
+    }else{
       await addDoc(collection(db,"posts"),{
-        ...data,
-        viewCount:0,
-        createdAt:serverTimestamp()
+        ...data,viewCount:0,createdAt:serverTimestamp()
       });
     }
-
     resetPostForm();
-
     status(message,"مطلب با موفقیت ذخیره شد.");
     await loadPosts();
-
-  } catch(error) {
-    console.error("SAVE ERROR:",error);
-    status(message,"خطا در ذخیره یا آپلود عکس: " + error.message);
-
-  } finally {
-    saveButton.disabled = false;
-  }
+  }catch(error){
+    console.error(error);
+    status(message,"خطا در ذخیره یا آپلود عکس: "+error.message);
+  }finally{saveButton.disabled=false;}
 });
 
-/* ویرایش مطلب */
-function editPost(postId) {
-  const post = postsCache.find(item => item.id === postId);
-
-  if (!post || !isAdmin()) return;
-
-  editingId = postId;
-  editingPost = post;
-
-  $("postTitle").value = post.title || "";
-  $("postCategory").value = post.category || "news";
-  $("postContent").value = post.content || "";
-  $("postImage").value = post.imageURL || "";
-  $("published").checked = !!post.published;
-
-  fileInput.value = "";
-  showImagePreview(post.imageURL || "");
-
-  $("savePost").textContent = "ذخیره تغییرات";
-  $("cancelEdit").style.display = "inline-block";
-
+function editPost(postId){
+  const post=postsCache.find(item=>item.id===postId);
+  if(!post||!isAdmin())return;
+  editingId=postId;
+  editingPost=post;
+  $("postTitle").value=post.title||"";
+  $("postCategory").value=post.category||"news";
+  $("postContent").value=post.content||"";
+  $("postImage").value=post.imageURL||"";
+  $("published").checked=!!post.published;
+  $("scammerId").value=post.scammerId||"";
+  $("scammerIdWrap").style.display=post.category==="scammers"?"block":"none";
+  fileInput.value="";
+  showImagePreview(post.imageURL||"");
+  $("savePost").textContent="ذخیره تغییرات";
+  $("cancelEdit").style.display="inline-block";
   adminPanel.scrollIntoView({behavior:"smooth"});
 }
 
-/* حذف مطلب */
-async function deletePost(postId) {
-  if (!isAdmin()) return;
-  if (!confirm("این مطلب حذف شود؟")) return;
-
-  try {
-    const post = postsCache.find(item => item.id === postId);
-
+async function deletePost(postId){
+  if(!isAdmin()||!confirm("این مطلب حذف شود؟"))return;
+  try{
+    const post=postsCache.find(item=>item.id===postId);
     await deleteDoc(doc(db,"posts",postId));
-
-    if (post?.imagePath) {
-      await removeStoredImage(post.imagePath);
-    }
-
-    if (detailPage.style.display === "block") {
-      showMain();
-    }
-
+    if(post?.imagePath)await removeStoredImage(post.imagePath);
+    if(detailPage.style.display==="block")showMain();
     status($("adminStatus"),"مطلب حذف شد.");
     await loadPosts();
-
-  } catch(error) {
-    console.error("DELETE ERROR:",error);
+  }catch(error){
+    console.error(error);
     status($("adminStatus"),"حذف ناموفق بود.");
   }
 }
 
-/* کلیک کارت‌ها */
-postsElement.addEventListener("click",async event => {
-  const target = event.target.closest("[data-open],[data-edit],[data-delete]");
-  if (!target) return;
-
-  if (target.dataset.open) {
-    openPost(target.dataset.open);
-    return;
-  }
-
-  if (target.dataset.edit) {
-    editPost(target.dataset.edit);
-    return;
-  }
-
-  if (target.dataset.delete) {
-    await deletePost(target.dataset.delete);
-  }
+postsElement.addEventListener("click",async event=>{
+  const target=event.target.closest("[data-open],[data-edit],[data-delete]");
+  if(!target)return;
+  if(target.dataset.open){openPost(target.dataset.open);return;}
+  if(target.dataset.edit){editPost(target.dataset.edit);return;}
+  if(target.dataset.delete)await deletePost(target.dataset.delete);
 });
 
-/* دکمه‌های صفحه جزئیات */
-detailContent.addEventListener("click",async event => {
-  const target = event.target.closest("[data-edit],[data-delete]");
-  if (!target) return;
-
-  if (target.dataset.edit) {
-    editPost(target.dataset.edit);
-    showMain();
-    return;
-  }
-
-  if (target.dataset.delete) {
-    await deletePost(target.dataset.delete);
-  }
+detailContent.addEventListener("click",async event=>{
+  const target=event.target.closest("[data-edit],[data-delete]");
+  if(!target)return;
+  if(target.dataset.edit){editPost(target.dataset.edit);showMain();return;}
+  if(target.dataset.delete)await deletePost(target.dataset.delete);
 });
 
-/* لغو ویرایش */
-$("cancelEdit").addEventListener("click",() => {
+$("cancelEdit").addEventListener("click",()=>{
   resetPostForm();
   status($("adminStatus"),"ویرایش لغو شد.");
 });
+$("logout").addEventListener("click",()=>signOut(auth));
 
-/* خروج مدیر */
-$("logout").addEventListener("click",async () => {
-  await signOut(auth);
-});
-
-/* دسته‌بندی‌ها */
-document.querySelectorAll("nav button").forEach(button => {
-  button.addEventListener("click",() => {
+document.querySelectorAll("nav button").forEach(button=>{
+  button.addEventListener("click",()=>{
     showMain();
-
-    document.querySelectorAll("nav button").forEach(item =>
-      item.classList.remove("active")
-    );
-
+    document.querySelectorAll("nav button").forEach(item=>item.classList.remove("active"));
     button.classList.add("active");
-    currentCategory = button.dataset.category;
-
-    $("sectionTitle").textContent =
-      currentCategory === "all"
-        ? "آخرین مطالب"
-        : categoryNames[currentCategory];
-
+    currentCategory=button.dataset.category;
+    $("sectionTitle").textContent=currentCategory==="all"?"آخرین مطالب":categoryNames[currentCategory];
     renderPosts();
     window.scrollTo({top:0,behavior:"smooth"});
   });
 });
-
 </script>
-
 </body>
 </html>
